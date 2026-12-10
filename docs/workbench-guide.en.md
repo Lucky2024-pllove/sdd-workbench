@@ -10,18 +10,28 @@ The public release candidate **0.1.0rc5** includes ten independently installable
 
 The workbench's **项目首页** (Project home) link opens the delivery example, quick start and workbench guide. The ten Skills share a domain ontology covering objects, actions, rules, processes, actors, domain events, compensation, state transitions and permissions. For example, a single-use login code becomes a concurrency invariant in requirements, an atomic write in design and a two-request acceptance test. See the [method](../assets/shared/references/ontology.md) and [Skill-by-Skill guide](skills.md).
 
-Use Python 3.11 or later. From the repository root, build the wheel using the instructions below, then install it from `dist/` in a virtual environment. The wheel filename starts with `sdd_workbench-`, and installation provides the `sdd` command. Replace the project path with an existing directory. [Build and verify](#build-and-verify)
+Use Python 3.11 or later on Windows, macOS, or Linux. From the repository root, build the wheel using the instructions below, then install it from `dist/` in a virtual environment. The wheel filename starts with `sdd_workbench-`, and installation provides the `sdd` command. Replace the project path with an existing directory. [Build and verify](#build-and-verify)
 
 When upgrading from the previous package, run `python -m pip uninstall my-ai-project-spec` in the same virtual environment before installing the new wheel.
 
+### macOS / Linux
+
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install dist/sdd_workbench-0.1.0rc5-py3-none-any.whl
-sdd init --root /path/to/project --profile detected --dry-run
-sdd init --root /path/to/project --profile detected --apply --revision PLAN_DIGEST
 sdd web --root /path/to/project --port 8765
 ```
 
-Once the server is running, enter `http://127.0.0.1:8765` in a browser on the same computer. Review the three files under `.sdd/candidates/` and merge applicable rules into the project. Local work records live in `.sdd/local/work.sqlite3`. To install the initialization Skill in Codex, preview `sdd install --root /path/to/project --client codex --skill my-project-init --dry-run`, inspect the plan, then repeat with `--apply --revision PLAN_DIGEST`. Each standalone archive contains a directory matching the Skill's canonical `my-` name. See the [installation guide](installer.md) and [Skill catalog](skills.md).
+### Windows (PowerShell)
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .\dist\sdd_workbench-0.1.0rc5-py3-none-any.whl
+.\.venv\Scripts\sdd.exe web --root "C:\path\to\project" --port 8765
+```
+
+Once the server is running, enter `http://127.0.0.1:8765` in a browser on the same computer. To generate initialization candidates, preview `sdd init --root /path/to/project --profile detected --dry-run` and apply the reviewed plan with `--apply --revision PLAN_DIGEST`. Review the three files under `.sdd/candidates/` and merge applicable rules into the project. Local work records live in `.sdd/local/work.sqlite3`. To install the initialization Skill in Codex, preview `sdd install --root /path/to/project --client codex --skill my-project-init --dry-run`, inspect the plan, then repeat with `--apply --revision PLAN_DIGEST`. Each standalone archive contains a directory matching the Skill's canonical `my-` name. See the [installation guide](installer.md) and [Skill catalog](skills.md).
 
 ## Collaborate on a team
 

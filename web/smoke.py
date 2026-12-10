@@ -124,7 +124,9 @@ def about(page):
     assert doc.evaluate("Boolean(document.querySelector(':target'))")
     doc.go_back()
     doc.get_by_role("link", name="本地快速开始", exact=True).click()
-    assert doc.locator(":target").inner_text() == "Windows 快速开始"
+    assert doc.locator(":target").inner_text() == "快速开始"
+    doc.get_by_role("heading", name="macOS / Linux", exact=True).wait_for()
+    doc.get_by_role("heading", name="Windows（PowerShell）", exact=True).wait_for()
     doc.get_by_role("link", name="领域本体如何贯穿交付", exact=True).click()
     assert doc.locator("table").first.locator("tbody tr").count() == 9
     assert doc.locator("table").nth(1).locator("tbody tr").count() == 10

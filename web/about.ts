@@ -27,7 +27,7 @@ function introduction() {
         <p>用 10 个可独立安装的 Skill，把需求、设计、代码和验收证据串起来。个人可以在本地使用，团队可以在线交接和评审。</p>
         <div class="intro-actions">
           <a class="intro-primary" href="${example}">查看交付示例 <span aria-hidden="true">→</span></a>
-          <a class="intro-secondary" href="#windows-快速开始">本地快速开始</a>
+          <a class="intro-secondary" href="#快速开始">本地快速开始</a>
         </div>
         <div class="intro-command"><code>sdd web --root "项目目录"</code><span>安装后打开本地工作台</span></div>
       </div>

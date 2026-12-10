@@ -2,7 +2,7 @@
 
 **面向 AI 编程 Agent 的规格驱动开发工作台。** 用 10 个可独立安装的 Skill 完成需求、原型、设计、实施、评审和验收。工作台把每次交付关联到具体工作项、文档版本和验证证据。
 
-[English](README.en.md) · [Windows 快速开始](#windows-快速开始) · [Skill 目录](docs/skills.md) · [验证码交付案例](examples/README.md#在工作台查看验证码登录的-skill-产物)
+[English](README.en.md) · [快速开始](#快速开始) · [Skill 目录](docs/skills.md) · [验证码交付案例](examples/README.md#在工作台查看验证码登录的-skill-产物)
 
 ## 适用场景
 
@@ -28,21 +28,37 @@
 
 安装器提供 Codex、Claude Code、Cursor、GitHub Copilot、腾讯 WorkBuddy 和阿里 Qoder 的目标目录。各客户端的安装和原生调用验证范围见[客户端验证](docs/host-validation.md)。
 
-## Windows 快速开始
+## 快速开始
 
-准备 Git、Python 3.11+、Node.js 22.12+ 和 npm。当前从源码构建，`dist/` 会在本机生成。以下命令使用 PowerShell。
+Windows、macOS 和 Linux 都可以运行工作台。准备 Git、Python 3.11+、Node.js 22.12+ 和 npm。先克隆仓库，再按系统从源码构建。
 
-```powershell
+```sh
 git clone https://github.com/Lucky2024-pllove/sdd-workbench.git
 cd sdd-workbench
+```
+
+### macOS / Linux
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e ".[test]"
+npm ci --prefix web --registry=https://registry.npmjs.org/ --replace-registry-host=always
+python -B tools/build_release.py
+sdd web --root /path/to/project
+```
+
+### Windows (PowerShell)
+
+```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
 npm.cmd ci --prefix web --registry=https://registry.npmjs.org/ --replace-registry-host=always
 .\.venv\Scripts\python.exe -B tools/build_release.py
-.\.venv\Scripts\sdd.exe web --root "项目目录"
+.\.venv\Scripts\sdd.exe web --root "C:\path\to\project"
 ```
 
-把 `项目目录` 换成已有目录。服务启动后，在同一台电脑的浏览器输入 `http://127.0.0.1:8765`。只想试用 Skill，可以从生成的 `dist/skills/` 取出对应 ZIP，按客户端指引安装。[安装、升级与恢复](docs/installer.md) · [完整使用指南](docs/workbench-guide.md)
+将示例路径换成已有项目目录。服务启动后，在同一台电脑的浏览器输入 `http://127.0.0.1:8765`。构建出的 wheel 和 Skill ZIP 位于 `dist/`。只想试用 Skill，可以选用 `dist/skills/` 中的独立包。[安装、升级与恢复](docs/installer.md) · [完整使用指南](docs/workbench-guide.md)
 
 ## 文档
 

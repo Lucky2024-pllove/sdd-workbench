@@ -22,11 +22,16 @@ The installer provides targets for Codex, Claude Code, Cursor, GitHub Copilot, T
 
 ## Run locally
 
-You need Git, Python 3.11+, Node.js 22.12+, and npm. Build from source to generate the wheel and Skill ZIPs in `dist/`. The commands below use a POSIX shell.
+The workbench runs on Windows, macOS, and Linux. Install Git, Python 3.11+, Node.js 22.12+, and npm. Clone the repository, then follow the build steps for your platform.
 
 ```sh
 git clone https://github.com/Lucky2024-pllove/sdd-workbench.git
 cd sdd-workbench
+```
+
+### macOS / Linux
+
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e ".[test]"
@@ -35,7 +40,17 @@ python -B tools/build_release.py
 sdd web --root /path/to/project
 ```
 
-Use an existing project directory. After the server starts, enter `http://127.0.0.1:8765` in a browser on the same computer. You can also install individual Skills from `dist/skills/`. [Installation guide](docs/installer.md) · [Full workbench guide](docs/workbench-guide.en.md)
+### Windows (PowerShell)
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+npm.cmd ci --prefix web --registry=https://registry.npmjs.org/ --replace-registry-host=always
+.\.venv\Scripts\python.exe -B tools/build_release.py
+.\.venv\Scripts\sdd.exe web --root "C:\path\to\project"
+```
+
+Replace the sample path with an existing project directory. After the server starts, enter `http://127.0.0.1:8765` in a browser on the same computer. The wheel and Skill ZIPs are generated in `dist/`. To try an individual Skill, use the corresponding ZIP in `dist/skills/`. [Installation guide](docs/installer.md) · [Full workbench guide](docs/workbench-guide.en.md)
 
 ## Documentation
 

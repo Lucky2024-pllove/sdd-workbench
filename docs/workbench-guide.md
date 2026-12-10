@@ -4,7 +4,7 @@
 
 公开候选版 **0.1.0rc5** 随附十个可独立安装的 Skill，可通过命令行 `sdd` 或浏览器工作台安装。
 
-[GitHub 仓库](https://github.com/Lucky2024-pllove/sdd-workbench) · [验证码交付案例](../examples/README.md#在工作台查看验证码登录的-skill-产物) · [Windows 快速开始](#windows-快速开始) · [English](workbench-guide.en.md)
+[GitHub 仓库](https://github.com/Lucky2024-pllove/sdd-workbench) · [验证码交付案例](../examples/README.md#在工作台查看验证码登录的-skill-产物) · [快速开始](#快速开始) · [English](workbench-guide.en.md)
 
 ## 领域本体如何贯穿交付
 
@@ -58,11 +58,23 @@ Skill 可按需单独安装。产物评审会在多个阶段重复进行，测�
 | 只给现有客户端增加一个能力 | 选择一个独立 Skill ZIP，或用安装器按客户端选装；每个包带齐自身资源 |
 | 审阅一个交付版本 | 从产物页导出 ZIP，解压后打开 `index.html`，按来源版本阅读正文、条款、评审和验收依据 |
 
-## Windows 快速开始
+## 快速开始
 
-在含 `pyproject.toml` 的仓库根目录打开 PowerShell，准备 Python 3.11 或更新版本。先按开发说明构建 wheel，再从 `dist/` 安装。wheel 文件名以 `sdd_workbench-` 开头，安装后用 `sdd` 启动。离线安装需预先准备依赖包。[开发与复验](#开发与复验)
+在含 `pyproject.toml` 的仓库根目录操作，准备 Python 3.11 或更新版本。先按开发说明构建 wheel，再从 `dist/` 安装。wheel 文件名以 `sdd_workbench-` 开头，安装后用 `sdd` 启动。离线安装需预先准备依赖包。[开发与复验](#开发与复验)
 
 从旧版升级时，在同一虚拟环境先执行 `python -m pip uninstall my-ai-project-spec`，再安装新版 wheel。
+
+### macOS / Linux
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install dist/sdd_workbench-0.1.0rc5-py3-none-any.whl
+mkdir -p .local/demo
+sdd web --root .local/demo --port 8765
+```
+
+### Windows（PowerShell）
 
 ```powershell
 py -3 -m venv .venv
