@@ -9,8 +9,8 @@ from zipfile import ZipFile
 import pytest
 from fastapi.testclient import TestClient
 
-from my_ai_project_spec.api import make_app
-from my_ai_project_spec.store import Problem, Store
+from sdd_workbench.api import make_app
+from sdd_workbench.store import Problem, Store
 
 
 def auth(token):

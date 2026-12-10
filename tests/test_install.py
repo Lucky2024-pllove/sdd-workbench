@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from my_ai_project_spec import catalog, install, workspace
+from sdd_workbench import catalog, install, workspace
 
 
 def produce(base, name, version, content):
@@ -242,7 +242,7 @@ def test_cli_preview_and_apply_share_the_directory_lock(tmp_path):
     command = [
         sys.executable,
         "-m",
-        "my_ai_project_spec",
+        "sdd_workbench",
         "install",
         "--root",
         str(root),

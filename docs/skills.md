@@ -37,7 +37,7 @@
 
 已有 PRD 时，可以直接打开「技术及数据设计评审」核对输入。只有 PRD 时先做限定范围的技术草案。已有明确缺陷时可走轻量流程。涉及权限、并发不变量或跨模块写入等高风险变更时使用完整流程。
 
-阶段名与路线顺序由 `assets/shared/workflows/routes.json` 提供，阶段说明与目录标题在 `src/my_ai_project_spec/guide.json`。调整流程时同时核对每个阶段的输入、交付要求与适用 Skill，运行 `python -m pytest tests/test_skills.py` 校验目录顺序和覆盖范围。
+阶段名与路线顺序由 `assets/shared/workflows/routes.json` 提供，阶段说明与目录标题在 `src/sdd_workbench/guide.json`。调整流程时同时核对每个阶段的输入、交付要求与适用 Skill，运行 `python -m pytest tests/test_skills.py` 校验目录顺序和覆盖范围。
 
 ## 团队交接与评审
 

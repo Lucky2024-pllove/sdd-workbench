@@ -67,7 +67,7 @@ onMounted(login)
 <template>
   <div v-if="!state" class="login">
     <form class="panel stack" @submit.prevent="login">
-      <div class="brand"><Layers /> sdd-workbench</div>
+      <div class="brand"><Layers /> SDD Workbench</div>
       <h1>{{ project || '连接项目' }}</h1>
       <label v-if="config?.mode === 'team'">
         个人访问令牌
@@ -80,7 +80,7 @@ onMounted(login)
   </div>
   <div v-else class="shell">
     <aside>
-      <div class="brand"><Layers /> sdd-workbench</div>
+      <div class="brand"><Layers /> SDD Workbench</div>
       <div class="context">
         <component :is="local ? Monitor : Cloud" />{{ local ? '本地工作区' : '在线协作' }}
       </div>

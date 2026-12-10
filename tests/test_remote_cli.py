@@ -28,7 +28,7 @@ def remote_team(tmp_path):
     base = f"http://127.0.0.1:{port}"
     with (tmp_path / "server.log").open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            [sys.executable, "-m", "my_ai_project_spec", "team", "--port", str(port)],
+            [sys.executable, "-m", "sdd_workbench", "team", "--port", str(port)],
             cwd=tmp_path,
             env={
                 **env,
@@ -79,7 +79,7 @@ def test_team_cli_handoff_and_restore(remote_team, tmp_path):
 
     def invoke(token, *args, error=None):
         result = subprocess.run(
-            [sys.executable, "-m", "my_ai_project_spec", *map(str, args), "--server", base],
+            [sys.executable, "-m", "sdd_workbench", *map(str, args), "--server", base],
             env={**env, "SDD_TOKEN": token},
             cwd=client,
             text=True,

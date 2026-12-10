@@ -101,10 +101,10 @@ function render(source: string) {
   const en = source === 'README.en.md'
   return `<!doctype html>
 <html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title === 'sdd-workbench' ? 'sdd-workbench' : escape(title) + ' · sdd-workbench'}</title><link rel="stylesheet" href="about.css"></head>
+<title>${title === 'SDD Workbench' ? 'SDD Workbench' : escape(title) + ' · SDD Workbench'}</title><link rel="stylesheet" href="about.css"></head>
 <body><a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="site-wrap">
-  <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">SDD</span>sdd-workbench</a>
+  <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">SDD</span>SDD Workbench</a>
   <nav class="site-nav" aria-label="主导航">
     <a class="site-deploy" href="deployment.html">部署指南</a>
     <a class="workbench-link" href="/">打开工作台 <span aria-hidden="true">↗</span></a>

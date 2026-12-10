@@ -2,8 +2,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from my_ai_project_spec import access, artifacts, cli
-from my_ai_project_spec.store import Problem, Store
+from sdd_workbench import access, artifacts, cli
+from sdd_workbench.store import Problem, Store
 
 
 def test_regrant_requires_fresh_review(tmp_path):

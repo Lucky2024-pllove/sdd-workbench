@@ -6,7 +6,7 @@ import { clients } from './clients'
 import Modal from './Modal.vue'
 import SkillDetails from './SkillDetails.vue'
 import { stagesForSkill } from './workflows'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 
 const entries = ref<Skill[]>([])
 const term = ref('')

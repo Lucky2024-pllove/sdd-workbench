@@ -7,7 +7,7 @@ import SkillDetails from './SkillDetails.vue'
 import WorkflowStage from './WorkflowStage.vue'
 import { versionRefs, type VersionRef } from './versionRefs'
 import { recommendStage, riskTriggers, startingPoints, workflowModes } from './workflows'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 
 defineEmits<{ readVersion: [target: VersionRef] }>()
 

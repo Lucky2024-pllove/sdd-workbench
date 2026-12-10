@@ -30,8 +30,8 @@ def build():
     output.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
-        package = stage / "src/my_ai_project_spec"
-        source = ROOT / "src/my_ai_project_spec"
+        package = stage / "src/sdd_workbench"
+        source = ROOT / "src/sdd_workbench"
         package.mkdir(parents=True)
         for item in source.glob("*.py"):
             shutil.copyfile(item, package / item.name)

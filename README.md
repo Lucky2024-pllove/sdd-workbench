@@ -1,8 +1,8 @@
-# sdd-workbench
+# SDD Workbench
 
 **面向 AI 编程 Agent 的规格驱动开发工作台。** 从需求、原型、设计到实现和验收，各阶段都可以使用可独立安装的 Skill。个人可以本地使用，团队可以在工作台登记产物版本、交接任务和提交评审。领域本体贯穿各阶段，让一条业务规则能追溯到相应的交互、代码和测试证据。
 
-当前公开候选版本 **0.1.0rc4** 提供十个 Skill、Python CLI 和浏览器工作台。Python 发行包名为 `my-ai-project-spec`，命令为 `sdd`。
+公开候选版 **0.1.0rc5** 随附十个可独立安装的 Skill，可通过命令行 `sdd` 或浏览器工作台安装。
 
 [GitHub 仓库](https://github.com/Lucky2024-pllove/sdd-workbench) · [Windows 快速开始](#windows-快速开始) · [English](README.en.md)
 
@@ -60,11 +60,13 @@ Skill 可按需单独安装。产物评审会在多个阶段重复进行，测�
 
 ## Windows 快速开始
 
-在含 `pyproject.toml` 的工程根目录打开 PowerShell，准备 Python 3.11 或更新版本。下列命令安装 `dist/` 中的本地 wheel。若从源码开始，先按开发说明构建 wheel。离线安装需预先准备依赖包。[开发与复验](#开发与复验)
+在含 `pyproject.toml` 的仓库根目录打开 PowerShell，准备 Python 3.11 或更新版本。先按开发说明构建 wheel，再从 `dist/` 安装。wheel 文件名以 `sdd_workbench-` 开头，安装后用 `sdd` 启动。离线安装需预先准备依赖包。[开发与复验](#开发与复验)
+
+从旧版升级时，在同一虚拟环境先执行 `python -m pip uninstall my-ai-project-spec`，再安装新版 wheel。
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\dist\my_ai_project_spec-0.1.0rc4-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\dist\sdd_workbench-0.1.0rc5-py3-none-any.whl
 .\.venv\Scripts\sdd.exe --version
 ```
 
@@ -183,7 +185,7 @@ python -m examples.versioned_review
 
 | 路径 | 内容 |
 |---|---|
-| `src/my_ai_project_spec/`、`web/` | Python 业务核心、CLI、FastAPI 及 Vue 3 + TypeScript 工作台 |
+| `src/sdd_workbench/`、`web/` | Python 业务核心、CLI、FastAPI 及 Vue 3 + TypeScript 工作台 |
 | `assets/` | 十个 Skill 的构建清单、专用与共享源、模板、来源记录和评测 |
 | `docs/` | 安装、使用、部署和验证说明 |
 | `tests/`、`examples/`、`tools/` | 回归、可执行业务案例、构建与迁移工具 |

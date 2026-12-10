@@ -59,8 +59,8 @@ def test_versioned_review_via_http():
 def team_case(tmp_path):
     from fastapi.testclient import TestClient
 
-    from my_ai_project_spec.api import make_app
-    from my_ai_project_spec.store import Store
+    from sdd_workbench.api import make_app
+    from sdd_workbench.store import Store
 
     store = Store(tmp_path / "case.sqlite", "review-exercise", "team", "x" * 32)
     owner = {"Authorization": "Bearer " + "x" * 32}
@@ -143,7 +143,7 @@ def test_delivery_portable_names(team_case):
 
 
 def test_revocation_during_export_blocks_delivery(team_case, monkeypatch):
-    from my_ai_project_spec import artifacts
+    from sdd_workbench import artifacts
 
     client, owner, invite = team_case
     viewer = invite("viewer", "viewer")

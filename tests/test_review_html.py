@@ -1,4 +1,4 @@
-from my_ai_project_spec.review_html import markdown_view
+from sdd_workbench.review_html import markdown_view
 
 
 def test_offline_er_retains_source_and_escapes_labels():

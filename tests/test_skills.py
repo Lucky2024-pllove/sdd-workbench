@@ -12,13 +12,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 CATALOG = json.loads((ASSETS / "catalog.json").read_bytes())
-BUNDLES = ROOT / "src/my_ai_project_spec/bundles"
+BUNDLES = ROOT / "src/sdd_workbench/bundles"
 BUILDER = ROOT / "tools/build_skills.py"
 EVALS = ASSETS / "evals"
 
 
 def test_catalog_follows_first_use_and_all_workflow_steps_have_guidance():
-    from my_ai_project_spec import catalog
+    from sdd_workbench import catalog
 
     guide = json.loads(catalog.GUIDE.read_bytes())
     routes = json.loads((ASSETS / "shared/workflows/routes.json").read_bytes())["modes"]

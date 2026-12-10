@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 
-from my_ai_project_spec import artifacts, tasks
-from my_ai_project_spec.cli import local_store
+from sdd_workbench import artifacts, tasks
+from sdd_workbench.cli import local_store
 
 HERE = Path(__file__).parent
 # key, source file, title, canonical Skill, inputs, acceptance criteria

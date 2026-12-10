@@ -1,8 +1,8 @@
-# sdd-workbench
+# SDD Workbench
 
 A spec-driven development workbench for AI coding agents, with installable skills, versioned artifacts, and traceable reviews from requirements to acceptance. Use it locally or with a team to trace business rules through interaction design, implementation, and tests.
 
-The public release candidate **0.1.0rc4** includes ten Skills, a Python CLI, and a browser workbench. The Python distribution is `my-ai-project-spec` and the CLI command is `sdd`.
+The public release candidate **0.1.0rc5** includes ten independently installable Skills. Use the `sdd` CLI or the browser workbench to install them.
 
 [GitHub repository](https://github.com/Lucky2024-pllove/sdd-workbench) · [Run locally](#run-locally) · [中文文档](README.md)
 
@@ -10,10 +10,12 @@ The public release candidate **0.1.0rc4** includes ten Skills, a Python CLI, and
 
 The workbench's **项目首页** (Project home) link opens the delivery example, quick start and project README. The ten Skills share a domain ontology covering objects, actions, rules, processes, actors, domain events, compensation, state transitions and permissions. For example, a single-use login code becomes a concurrency invariant in requirements, an atomic write in design and a two-request acceptance test. See the [method](assets/shared/references/ontology.md) and [Skill-by-Skill guide](docs/skills.md).
 
-Use Python 3.11 or later. Run these commands from the repository root in a virtual environment. The local wheel in `dist/` includes the built browser interface and Skill assets. If you have a source checkout, first build the wheel using the instructions below. Replace the project path with an existing directory. [Build and verify](#build-and-verify)
+Use Python 3.11 or later. From the repository root, build the wheel using the instructions below, then install it from `dist/` in a virtual environment. The wheel filename starts with `sdd_workbench-`, and installation provides the `sdd` command. Replace the project path with an existing directory. [Build and verify](#build-and-verify)
+
+When upgrading from the previous package, run `python -m pip uninstall my-ai-project-spec` in the same virtual environment before installing the new wheel.
 
 ```sh
-python -m pip install dist/my_ai_project_spec-0.1.0rc4-py3-none-any.whl
+python -m pip install dist/sdd_workbench-0.1.0rc5-py3-none-any.whl
 sdd init --root /path/to/project --profile detected --dry-run
 sdd init --root /path/to/project --profile detected --apply --revision PLAN_DIGEST
 sdd web --root /path/to/project --port 8765

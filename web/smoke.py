@@ -27,8 +27,8 @@ def server(root, mode, secret):
     script = """
 from pathlib import Path
 import os, sys, uvicorn
-from my_ai_project_spec.api import make_app
-from my_ai_project_spec.store import Store
+from sdd_workbench.api import make_app
+from sdd_workbench.store import Store
 root = Path(sys.argv[1])
 mode = sys.argv[2]
 store = Store(root / 'project.db', str(root), mode, os.environ['SDD_OWNER_TOKEN'])

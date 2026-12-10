@@ -13,10 +13,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from my_ai_project_spec.catalog import archive  # noqa: E402
+from sdd_workbench.catalog import archive  # noqa: E402
 
 ASSETS = ROOT / "assets"
-BUNDLES = ROOT / "src/my_ai_project_spec/bundles"
+BUNDLES = ROOT / "src/sdd_workbench/bundles"
 ARCHIVES = ROOT / "dist/skills"
 RESOURCE = re.compile(
     r"\x60((?:references|scripts|assets|templates|schemas|workflows)/[^\x60\n]+)\x60"

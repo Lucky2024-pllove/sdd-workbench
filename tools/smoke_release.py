@@ -48,11 +48,11 @@ CHECK_APP = """
 import re, sys
 from pathlib import Path
 from fastapi.testclient import TestClient
-import my_ai_project_spec
-from my_ai_project_spec.api import make_app
-from my_ai_project_spec.store import Store
+import sdd_workbench
+from sdd_workbench.api import make_app
+from sdd_workbench.store import Store
 
-package = Path(my_ai_project_spec.__file__).resolve().parent
+package = Path(sdd_workbench.__file__).resolve().parent
 assert package.is_relative_to(Path(sys.prefix).resolve()), package
 assert (package / 'static/index.html').is_file()
 assert Path(sys.argv[1]).resolve() not in [Path(p).resolve() for p in sys.path]
@@ -128,7 +128,7 @@ def install_wheel(root, wheel):
         "".join(f"{path}\n" for path in sorted(paths) if path.is_dir()), encoding="utf-8"
     )
     installed = Path(run(python, "-c", CHECK_APP, ROOT / "src", cwd=root).strip())
-    check(installed == (purelib / "my_ai_project_spec").resolve(), "Package resolved outside wheel")
+    check(installed == (purelib / "sdd_workbench").resolve(), "Package resolved outside wheel")
     return cli, installed
 
 

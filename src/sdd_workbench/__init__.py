@@ -3,6 +3,6 @@
 from importlib.metadata import PackageNotFoundError, version
 
 try:
-    __version__ = version("my-ai-project-spec")
+    __version__ = version("sdd-workbench")
 except PackageNotFoundError:
     __version__ = "source"

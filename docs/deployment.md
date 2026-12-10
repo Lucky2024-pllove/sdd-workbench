@@ -35,19 +35,19 @@ python -B tools/build_release.py
 python -B tools/smoke_release.py
 ```
 
-将以下文件放到同一个部署目录，例如 `/opt/my-ai-project-spec`。工作台、帮助页和 Skill 已随 wheel 打包。Dockerfile 会安装 `dist/` 下所有 wheel，每次部署只放一个目标版本。对照构建机的 `dist/checksums.json` 核验 SHA-256。
+将以下文件放到同一个部署目录，例如 `/opt/sdd-workbench`。工作台、帮助页和 Skill 已随 wheel 打包。Dockerfile 会安装 `dist/` 下所有 wheel，每次部署只放一个目标版本。对照构建机的 `dist/checksums.json` 核验 SHA-256。
 
 ```text
-/opt/my-ai-project-spec/
+/opt/sdd-workbench/
   .dockerignore
   Dockerfile
   compose.yaml
   dist/
-    my_ai_project_spec-0.1.0rc4-py3-none-any.whl
+    sdd_workbench-0.1.0rc5-py3-none-any.whl
 ```
 
 ```bash
-cd /opt/my-ai-project-spec
+cd /opt/sdd-workbench
 sha256sum dist/*.whl
 ```
 

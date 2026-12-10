@@ -22,8 +22,8 @@ handoff-log*.md
 OWNER_TOKEN_ONCE.txt
 coverage/
 *.log
-src/my_ai_project_spec/bundles/
-src/my_ai_project_spec/static/
+src/sdd_workbench/bundles/
+src/sdd_workbench/static/
 .verification/
 .verification-tmp/
 *.tsbuildinfo

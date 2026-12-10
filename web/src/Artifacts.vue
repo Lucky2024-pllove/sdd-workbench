@@ -6,7 +6,7 @@ import Modal from './Modal.vue'
 import Grants from './Grants.vue'
 import type { Grant } from './grants'
 import ArtifactDocument from './ArtifactDocument.vue'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 import { versionRefs, type VersionRef } from './versionRefs'
 
 const props = defineProps<{ requested?: VersionRef }>()

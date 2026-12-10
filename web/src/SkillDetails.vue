@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { ArrowUpRight, Download } from 'lucide-vue-next'
 import { api, busy, run, type Skill } from './api'
 import { stageGuide, stagesForSkill } from './workflows'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 
 const props = defineProps<{ name: string; entry?: Skill; initialStage?: string }>()
 const emit = defineEmits<{ download: [name: string] }>()

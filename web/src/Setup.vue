@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Activity, ArrowRight, Boxes, Check, ClipboardList, GitPullRequest, Package, Search, Terminal, Undo2 } from 'lucide-vue-next'
 import { api, busy, config, error, projectName, run } from './api'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 import { clients } from './clients'
 
 const emit = defineEmits<{ diagnose: [scope: 'project' | 'user'] }>()

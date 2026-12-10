@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "src/my_ai_project_spec/bundles"
+ROOT = Path(__file__).resolve().parents[2] / "src/sdd_workbench/bundles"
 
 
 def run(*args: object, expected: int = 0) -> subprocess.CompletedProcess[str]:

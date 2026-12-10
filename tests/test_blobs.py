@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 import pytest
 
-from my_ai_project_spec.blobs import S3BlobStore, blob_store_from_env
+from sdd_workbench.blobs import S3BlobStore, blob_store_from_env
 
 
 def test_explicit_opt_in(monkeypatch):
@@ -103,7 +103,7 @@ def test_private_minio(monkeypatch, tmp_path):
         # the model returned by registration or an in-memory S3 adapter.
         from fastapi.testclient import TestClient
 
-        from my_ai_project_spec.api import team_app
+        from sdd_workbench.api import team_app
 
         db = tmp_path / "team.sqlite"
         token = secrets.token_urlsafe(40)

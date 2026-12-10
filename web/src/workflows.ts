@@ -1,5 +1,5 @@
 import routes from '../../assets/shared/workflows/routes.json'
-import guide from '../../src/my_ai_project_spec/guide.json'
+import guide from '../../src/sdd_workbench/guide.json'
 
 export const workflowModes = {
   light: { label: '轻量', description: '局部改动或缺陷修复，先复现问题，再验证修复。' },

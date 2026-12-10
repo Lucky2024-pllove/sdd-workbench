@@ -3,8 +3,8 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "my-ai-project-spec"
-version = "0.1.0rc4"
+name = "sdd-workbench"
+version = "0.1.0rc5"
 description = "Local and team specification-driven delivery for people and coding agents"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
@@ -21,15 +21,15 @@ Repository = "https://github.com/Lucky2024-pllove/sdd-workbench"
 Issues = "https://github.com/Lucky2024-pllove/sdd-workbench/issues"
 
 [project.scripts]
-sdd = "my_ai_project_spec.cli:main"
+sdd = "sdd_workbench.cli:main"
 
 [tool.setuptools]
-packages = ["my_ai_project_spec"]
+packages = ["sdd_workbench"]
 package-dir = {"" = "src"}
 include-package-data = false
 
 [tool.setuptools.package-data]
-my_ai_project_spec = ["guide.json", "bundles/**/*", "static/**/*", "static/*"]
+sdd_workbench = ["guide.json", "bundles/**/*", "static/**/*", "static/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
