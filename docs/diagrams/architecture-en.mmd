@@ -1,0 +1,13 @@
+flowchart TD
+    Web[Vue workbench] --> API[FastAPI]
+    Remote[Team CLI] --> API
+    Local[Local CLI] --> Core[Python core]
+    API --> Core
+    Core --> Personal[Local mode]
+    Core --> Team[Team mode]
+    Personal --> Files[Project files and Skill installation]
+    Personal --> SQLite[SQLite project records]
+    Team --> DB[Project database]
+    Team --> Packages[Members download Skills]
+    Files --> Agent[Agent on member computer]
+    Packages --> Agent

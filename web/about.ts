@@ -7,11 +7,12 @@ import type { Plugin } from 'vite'
 const root = fileURLToPath(new URL('../', import.meta.url))
 // Only explicitly selected project documentation goes into the workbench.
 const sources = [
-  'README.md', 'README.en.md', 'assets/shared/references/ontology.md', 'docs/skills.md',
+  'docs/workbench-guide.md', 'docs/workbench-guide.en.md', 'assets/shared/references/ontology.md', 'docs/skills.md',
   'docs/installer.md', 'docs/deployment.md', 'docs/host-validation.md', 'docs/blobs.md', 'examples/README.md',
   'docs/verification.md', 'docs/migration.md', 'CHANGELOG.md', 'LICENSE',
 ]
-const routes = new Map(sources.map(source => [source, source === 'README.md' ? 'index.html'
+const routes = new Map(sources.map(source => [source, source === 'docs/workbench-guide.md' ? 'index.html'
+  : source === 'docs/workbench-guide.en.md' ? 'README.en.html'
   : source === 'examples/README.md' ? 'examples.html' : basename(source, '.md') + '.html']))
 const md = new MarkdownIt({ html: false }).enable('table')
 const escape = md.utils.escapeHtml
@@ -44,7 +45,7 @@ function introduction() {
 }
 
 function render(source: string) {
-  const landing = source === 'README.md'
+  const landing = source === 'docs/workbench-guide.md'
   const env = {}
   const text = readFileSync(resolve(root, source), 'utf8')
   const tokens = md.parse(source === 'LICENSE' ? '# MIT License\n\n' + text : text, env)
@@ -87,7 +88,7 @@ function render(source: string) {
       if (/^(?:https?:\/\/|#|mailto:)/i.test(href)) continue
       const [path, anchor] = href.split('#')
       const target = posix.normalize(posix.join(dirname(source).replaceAll('\\', '/'), decodeURIComponent(path)))
-      const route = routes.get(target)
+      const route = target === 'README.md' ? 'index.html' : routes.get(target)
       if (route) link.attrSet('href', route + (anchor ? '#' + anchor : ''))
       else {
         // Repository-only references remain identifiable in an offline distribution.
@@ -98,7 +99,7 @@ function render(source: string) {
       }
     }
   }
-  const en = source === 'README.en.md'
+  const en = source === 'docs/workbench-guide.en.md'
   return `<!doctype html>
 <html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title === 'SDD Workbench' ? 'SDD Workbench' : escape(title) + ' · SDD Workbench'}</title><link rel="stylesheet" href="about.css"></head>
@@ -107,7 +108,7 @@ function render(source: string) {
   <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">SDD</span>SDD Workbench</a>
   <nav class="site-nav" aria-label="主导航">
     <a class="site-deploy" href="deployment.html">部署指南</a>
-    <a class="workbench-link" href="/">打开工作台 <span aria-hidden="true">↗</span></a>
+    <a class="workbench-link" href="installer.html">安装指南</a>
   </nav>
 </div></header>
 <main id="main" tabindex="-1">${landing ? introduction() : ''}

@@ -1,0 +1,6 @@
+flowchart TD
+    RS[Requirements RS-demo] -->|Authorize each challenge once| UX[Interaction UX-login]
+    UX -->|Submit, wait, reject, retry| PRD[Product requirements PRD-login]
+    PRD -->|Set scope and acceptance criteria| DS[Technical design DS-login]
+    DS -->|Conditional write and unique constraint| TC[Acceptance record TC-login]
+    TC -->|Check concurrent results and open items| REV[Cross-document review REV-login]
