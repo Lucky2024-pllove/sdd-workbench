@@ -91,7 +91,7 @@ description: 综合已基线的需求规格说明书、已确认的交互原型�
 1. 交付当前档位主产物，并包含或单独提供来源、假设、开放问题、验证证据、未覆盖范围和就绪状态。
 2. 用户只要求单一规格时不强制生成 guide、完整测试和任务清单；D3 或多受众交付再拆分文件。
 3. 未确认规格标记 `Draft`；确认后标记 `Confirmed` 或 `Baselined`。
-4. 需求范围、规则或验收冲突交给 `my-requirements-specification`；原型行为冲突交给 `my-interactive-prototyping`；版本范围或综合产品决策冲突交给 `my-requirements-to-prd`。工程分工、门禁和发布计划可交给 工程负责人。
+4. 需求范围、规则或验收冲突交给 `my-requirements-specification`；原型行为冲突交给 `my-interactive-prototyping`；版本范围或综合产品决策冲突交给 `my-requirements-to-prd`。工程分工、门禁和发布计划可交给 `my-engineering-delivery`。
 
 **完成标准：** 当前档位在声明范围内可实现、可验证、可追踪；开发者不需要猜测核心技术契约，未决决策和安全边界透明。
 
@@ -143,7 +143,7 @@ description: 综合已基线的需求规格说明书、已确认的交互原型�
 
 **不能完成：** 擅自改变产品目标、MVP、优先级或验收；代替架构、安全、合规或 DBA 作最终审批；执行编码、迁移、部署、发布或生产操作。
 
-**停止或定向协作：** 按来源权威分别将需求问题交给 `my-requirements-specification`、交互问题交给 `my-interactive-prototyping`、综合版本问题交给 `my-requirements-to-prd`；交付治理交给 工程负责人。
+**停止或定向协作：** 按来源权威分别将需求问题交给 `my-requirements-specification`、交互问题交给 `my-interactive-prototyping`、综合版本问题交给 `my-requirements-to-prd`；交付治理交给 `my-engineering-delivery`。
 
 
 ## v1.1.0 人机双层交付

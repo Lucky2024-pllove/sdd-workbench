@@ -24,7 +24,7 @@ def test_catalog_follows_first_use_and_all_workflow_steps_have_guidance():
     routes = json.loads((ASSETS / "shared/workflows/routes.json").read_bytes())["modes"]
     assert set(guide["steps"]) == {step for route in routes.values() for step in route}
     for step in guide["steps"].values():
-        assert step["input"] and step["output"]
+        assert step["input"] and step["output"] and step["skills"]
         assert set(step["skills"]) <= CATALOG["skills"].keys()
     first_use = list(
         dict.fromkeys(name for step in routes["full"] for name in guide["steps"][step]["skills"])
@@ -120,7 +120,7 @@ def test_legacy_goldens_and_behavior_corpus():
             len(json.loads(p.read_bytes())["evals"])
             for p in ASSETS.glob("skills/*/evals/evals.json")
         )
-        == 20
+        == 27
     )
     ids = set()
     for name in CATALOG["skills"]:
@@ -194,7 +194,7 @@ def test_retired_archive_blocks_release(builder, monkeypatch, tmp_path):
 
 def test_official_names_routes_and_historical_source_ids(builder):
     names = set(CATALOG["skills"])
-    assert len(names) == 7
+    assert len(names) == 10
     for name in names:
         assert name.startswith("my-") and not name.startswith("my-my-")
         spec = CATALOG["skills"][name]

@@ -1,0 +1,14 @@
+{
+  "skill": "my-engineering-delivery",
+  "cases": [
+    {
+      "id": "e3-authority",
+      "prompt": "测试已跑，环境和发布授权缺失，能发吗？",
+      "assertions": [
+        "列缺口及负责人",
+        "允许 E1/E2 交付",
+        "不声明 E3 发布就绪"
+      ]
+    }
+  ]
+}

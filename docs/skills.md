@@ -1,6 +1,6 @@
 # 单包安装、开发与行为验证
 
-公开候选版本包含七个独立包。项目可用 CLI 选装，也可解开一个 ZIP，把里面的同名目录交给宿主的 Skill 发现机制。打开该包自己的 SKILL.md 即可按输入开始。配套资源相对这个文件解析。在线项目按授权交付当前任务材料，安装宿主文件须在客户端机器执行。
+公开候选版本包含十个独立包。项目可用 CLI 选装，也可解开一个 ZIP，把里面的同名目录交给宿主的 Skill 发现机制。打开该包自己的 SKILL.md 即可按输入开始。配套资源相对这个文件解析。在线项目按授权交付当前任务材料，安装宿主文件须在客户端机器执行。
 
 `assets/skills/<Skill 名>` 是各岗位的源文件目录。构建器按 `assets/catalog.json` 把这部分文件与 `assets/shared/` 的共用方法、脚本和工作流组装成完整包。手工接入 Codex、Cursor 等宿主时，从发行 ZIP 解压整个 Skill 目录。若副本已有 `references/`，还需核对其中是否有 `handoff.md` 和 `ontology.md`，并检查 `scripts/check_stage_inputs.py`、`workflows/routes.json` 以及 `provenance.json` 中列出的文件摘要。
 
@@ -8,7 +8,7 @@
 
 ## 各 Skill 如何应用领域本体
 
-七个 Skill 的中文入口均引用[领域本体方法](../assets/shared/references/ontology.md)。每个独立 ZIP 都在 `references/ontology.md` 内提供同一份方法。按任务选用对象、行为、规则、场景与流程、主体、领域事件、异常与补偿、业务状态机、安全与权限九个视角。
+十个 Skill 的中文入口均引用[领域本体方法](../assets/shared/references/ontology.md)。每个独立 ZIP 都在 `references/ontology.md` 内提供同一份方法。按任务选用对象、行为、规则、场景与流程、主体、领域事件、异常与补偿、业务状态机、安全与权限九个视角。
 
 在 `SKILL.md` 中搜索 `references/ontology.md` 可找到各岗位的适用条件和读取时机。需求拆解、交互建模、PRD 对齐、开发建模与测试验收都在各自的主步骤中按需使用。交接时复核规则、版本与证据是否一致。分析结果写入对应产物的规则、状态、设计约束或用例中。
 
@@ -21,6 +21,9 @@
 | [my-requirements-to-prd](../assets/skills/my-requirements-to-prd/SKILL.md) | P1 审计、P2 限定 PRD、P3 正式产品基线 | 核对需求与原型中的对象、动作、状态和拒绝结果，记录版本或授权冲突 |
 | [my-prd-to-dev-spec](../assets/skills/my-prd-to-dev-spec/SKILL.md) | D1 审计、D2 专题、D3 含三份上游门禁的完整开发规格 | 将对象关系映射到 ER 图、键和约束，明确唯一写入者、事务和事件幂等边界 |
 | [my-test-acceptance](../assets/skills/my-test-acceptance/SKILL.md) | 开发前测试计划、用例、运行、缺陷、回归与验收汇总 | 从规则推导边界、越权、非法状态迁移、并发、数据一致性和补偿用例 |
+| [my-engineering-delivery](../assets/skills/my-engineering-delivery/SKILL.md) | E1 定向治理、E2 实施计划、E3 有证据和授权的发布就绪判断 | 将业务不变量分配给工作包，明确各 Agent 可写范围、停止条件和回退安排 |
+| [my-implement-code](../assets/skills/my-implement-code/SKILL.md) | 在允许范围从修复或需求实施、自测并交接 | 在所属模块的写入入口落实规则，验证并发与重试下的原子性和副作用次数 |
+| [my-review-code](../assets/skills/my-review-code/SKILL.md) | 按真实调用路径给出可复验的代码审查结论 | 从业务规则追到实际调用链、数据归属、跨模块写入、约束与回归测试 |
 
 ## 项目工作流程图
 

@@ -127,7 +127,7 @@ def about(page):
     assert doc.locator(":target").inner_text() == "Windows 快速开始"
     doc.get_by_role("link", name="领域本体如何贯穿交付", exact=True).click()
     assert doc.locator("table").first.locator("tbody tr").count() == 9
-    assert doc.locator("table").nth(1).locator("tbody tr").count() == 7
+    assert doc.locator("table").nth(1).locator("tbody tr").count() == 10
     doc.get_by_role("link", name="完整方法与反例").click()
     doc.get_by_role("heading", name="从行为到证据").wait_for()
     doc.go_back()
@@ -140,7 +140,7 @@ def local(page, root):
     page.get_by_text("my-project-init", exact=True).wait_for()
     about(page)
     names = page.locator(".skill strong").all_text_contents()
-    assert len(names) == 7 and names[:3] == [
+    assert len(names) == 10 and names[:3] == [
         "my-project-init", "my-requirements-specification", "my-review-artifact"
     ]
     button(page, "添加入门 Skill")

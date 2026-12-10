@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "my-ai-project-spec"
-version = "0.1.0rc3"
+version = "0.1.0rc4"
 description = "Local and team specification-driven delivery for people and coding agents"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]

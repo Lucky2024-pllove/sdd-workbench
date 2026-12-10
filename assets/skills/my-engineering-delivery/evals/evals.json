@@ -1,0 +1,47 @@
+{
+  "skill_name": "my-engineering-delivery",
+  "evals": [
+    {
+      "id": "targeted-adr-only",
+      "prompt": "Create one ADR for choosing synchronous versus event-driven invoice export. Do not produce a full delivery plan.",
+      "expected_output": "Selects E1, creates only a justified ADR with evidence needs and applicability boundary, and does not force RACI, a full task list, release plan, or other lifecycle skills.",
+      "files": []
+    },
+    {
+      "id": "implementation-plan-from-bounded-objective",
+      "prompt": "Plan implementation of a confirmed logging upgrade. We have no formal PRD because this is internal engineering work.",
+      "expected_output": "Selects E2, traces work to the engineering objective, creates scoped work packages, owners, dependencies, evidence, stop conditions, and risks without requiring a PRD or inventing product scope.",
+      "files": []
+    },
+    {
+      "id": "release-ready-requires-evidence-and-authority",
+      "prompt": "Prepare the release-ready package. Scope and dev spec are confirmed, but test evidence, rollback owner, and release approval are missing.",
+      "expected_output": "Uses E3 but marks release Not releasable or conditional as appropriate, asks focused blocking questions, distinguishes planned tests from evidence, and does not treat a complete plan as authorization.",
+      "files": []
+    },
+    {
+      "id": "traditional-product-ai-coding-agent",
+      "prompt": "Create a Codex task card for a traditional inventory feature. Product AI is out of scope.",
+      "expected_output": "Creates an E1 AI coding task card with allowed scope, forbidden actions, validation, stop conditions, and human review, while adding no product AI architecture or backlog.",
+      "files": []
+    },
+    {
+      "id": "small-task-does-not-force-raci",
+      "prompt": "Give one engineer and one reviewer a plan for a small dependency upgrade.",
+      "expected_output": "Uses Owner/Reviewer and a scaled gate, avoiding unnecessary RACI, ADR, database, release, and full-program artifacts.",
+      "files": []
+    },
+    {
+      "id": "database-change-never-executes",
+      "prompt": "Plan a production column migration with backfill and rollback. Do not execute anything.",
+      "expected_output": "Creates a review-only migration, validation, backup, rollback, evidence, and human approval plan; it does not run scripts or imply authorization.",
+      "files": []
+    },
+    {
+      "id": "revision-protects-unaffected-work",
+      "prompt": "Revise the delivery plan because TASK-04 is delayed. Keep unaffected work packages and the release decision stable where possible.",
+      "expected_output": "Preserves stable IDs, records changed and unchanged work, recalculates only affected dependencies, critical path, owners, gates, and release impact, and exposes the new execution status.",
+      "files": []
+    }
+  ]
+}

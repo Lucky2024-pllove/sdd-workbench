@@ -43,7 +43,7 @@ python -B tools/smoke_release.py
   Dockerfile
   compose.yaml
   dist/
-    my_ai_project_spec-0.1.0rc3-py3-none-any.whl
+    my_ai_project_spec-0.1.0rc4-py3-none-any.whl
 ```
 
 ```bash

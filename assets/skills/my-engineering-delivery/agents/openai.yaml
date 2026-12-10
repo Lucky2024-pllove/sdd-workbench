@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Delivery"
+  short_description: "Plan focused engineering work and release controls"
+  default_prompt: "Use $my-engineering-delivery to choose a targeted, implementation, or release-ready profile and create only the governance and delivery artifacts needed."

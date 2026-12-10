@@ -7,7 +7,7 @@ Use this reference when a raw requirement, requirement analysis, or PRD must sup
 - Ensure every requirement is either delivered in a planned version or explicitly deferred/out of scope.
 - Turn functional atoms into delivery-sized Epics or Stories without losing traceability.
 - Keep MVP/V1 small enough to validate the core business loop.
-- Preserve downstream handoff to `my-prd-to-dev-spec` and the engineering owner.
+- Preserve downstream handoff to `my-prd-to-dev-spec` and `my-engineering-delivery`.
 
 ## Planning Rules
 

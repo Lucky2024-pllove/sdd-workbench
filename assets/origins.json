@@ -43,6 +43,46 @@
     "origin": "product-to-delivery-lifecycle-skills-v1.1.0/requirements-specification/scripts/validate_artifact_contract.py",
     "originalSha256": "72429da20b2c6bd4021b3938d67edd035689f00812c5b329c2cc3c7139ba1e9e"
   },
+  "assets/skills/my-engineering-delivery/SKILL.en.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/SKILL.en.md",
+    "originalSha256": "2d603e460eb080b4f87de941ccf08711814e5fdd127059861870c8c47de7127b"
+  },
+  "assets/skills/my-engineering-delivery/SKILL.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/SKILL.md",
+    "originalSha256": "8b09fcf607f67779503381be58210c99e934aae31940c865482705d33e02628c"
+  },
+  "assets/skills/my-engineering-delivery/agents/openai.yaml": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/agents/openai.yaml",
+    "originalSha256": "c0aad1654218fd933128900ce70a692ff36444fb90637677808e75899ae668ee"
+  },
+  "assets/skills/my-engineering-delivery/evals/evals.json": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/evals/evals.json",
+    "originalSha256": "3aacd2063a3c2da6c7b12d6534161a46a28b4f779b5b044600f867ad42e8d0fd"
+  },
+  "assets/skills/my-engineering-delivery/references/agent-compatibility.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/agent-compatibility.md",
+    "originalSha256": "3d02726411a47a22506ba2400ed1a2324de2876c55dd9af3f317cb61fe8d265b"
+  },
+  "assets/skills/my-engineering-delivery/references/agile-iteration.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/agile-iteration.md",
+    "originalSha256": "10d1f6860b6ee45f77f4b19c5398848a1c5edef7d3229ab000b9bbcfb0a5a4c9"
+  },
+  "assets/skills/my-engineering-delivery/references/ai-agent-execution.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/ai-agent-execution.md",
+    "originalSha256": "85b83035846c3ec57cc3d8af2d84eb7c1f8b911b3d75442da10bc3331e167067"
+  },
+  "assets/skills/my-engineering-delivery/references/database-change-control.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/database-change-control.md",
+    "originalSha256": "336cc61a19e9df8c5bdfb479f1db55ac6abc580c0235445526e0ab10389b881a"
+  },
+  "assets/skills/my-engineering-delivery/references/mermaid-compatibility.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/mermaid-compatibility.md",
+    "originalSha256": "15227b963295eb5bb2e6e121778792fe91250c16f5eddf14a02609e2f8f9eecf"
+  },
+  "assets/skills/my-engineering-delivery/references/release-handoff.md": {
+    "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery/references/release-handoff.md",
+    "originalSha256": "d713894f23ada0acd4fc8ba135dc4339425ea43564822775723f3780ced713c1"
+  },
   "assets/skills/my-interactive-prototyping/SKILL.en.md": {
     "origin": "product-to-delivery-lifecycle-skills-v1.1.0/interactive-prototyping/SKILL.en.md",
     "originalSha256": "514b76263057fbc76abf08cc44cc9aaaa147aa8c961dc5c33c939f6806d56d4d"

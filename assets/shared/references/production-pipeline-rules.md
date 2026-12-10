@@ -1,6 +1,6 @@
 # Product-to-Delivery Collaboration Rules
 
-Use these rules across the product delivery stages. The standard full-product route is stage-gated; bounded shortcut work remains possible only when the user explicitly requests it and the result is clearly marked as partial or draft.
+Use these rules across the five specialists. The standard full-product route is stage-gated; bounded shortcut work remains possible only when the user explicitly requests it and the result is clearly marked as partial or draft.
 
 ## 1. Standard route and gates
 
@@ -14,7 +14,7 @@ Raw inputs
   → baselined PRD
   → my-prd-to-dev-spec
   → development specification
-  → the engineering owner (optional execution and release governance)
+  → my-engineering-delivery (optional execution and release governance)
 ```
 
 Gate requirements:

@@ -37,7 +37,7 @@ D1/D2 may be `Draft` or `Conditionally ready`; D3 cannot replace a missing gate 
 8. Validate source-version consistency before implementation consistency. Do not silently decide upstream conflicts.
 9. Mark `Ready for development`, `Conditionally ready`, or `Not ready` and record uncovered scope.
 
-Route requirement conflicts to `my-requirements-specification`, interaction conflicts to `my-interactive-prototyping`, consolidated release decisions to `my-requirements-to-prd`, and execution governance to the engineering owner.
+Route requirement conflicts to `my-requirements-specification`, interaction conflicts to `my-interactive-prototyping`, consolidated release decisions to `my-requirements-to-prd`, and execution governance to `my-engineering-delivery`.
 
 ## Default files
 

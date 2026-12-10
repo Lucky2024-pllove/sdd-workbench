@@ -10,7 +10,7 @@ Apply these rules to every stage artifact.
 | `my-interactive-prototyping` | `docs/02-交互原型/` |
 | `my-requirements-to-prd` | `docs/03-产品PRD/` |
 | `my-prd-to-dev-spec` | `docs/04-开发规格/` |
-| Engineering delivery | `docs/05-工程交付/` |
+| `my-engineering-delivery` | `docs/05-工程交付/` |
 
 Use the user-selected project root. Otherwise use the current explicit project root. Do not discover a
 workspace by scanning unrelated parent or sibling directories. Before writing, create the stage folder

@@ -62,7 +62,7 @@ def test_skill_download_requires_active_member(team):
     assert client.get("/api/skills").status_code == 401
     assert client.get(path).status_code == 401
     reader = member(client, owner, "reader", "viewer")
-    assert len(client.get("/api/skills", headers=reader).json()) == 7
+    assert len(client.get("/api/skills", headers=reader).json()) == 10
     assert client.get("/api/skills/unknown/download", headers=reader).status_code == 404
     package = client.get(path, headers=reader)
     assert package.headers["content-disposition"] == 'attachment; filename="my-project-init.zip"'

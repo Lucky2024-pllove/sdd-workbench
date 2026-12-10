@@ -1,199 +1,141 @@
 {
   "catalog": [
-    {
-      "name": "my-project-init",
-      "title": "项目初始化"
-    },
-    {
-      "name": "my-requirements-specification",
-      "title": "需求分析"
-    },
-    {
-      "name": "my-review-artifact",
-      "title": "产物评审"
-    },
-    {
-      "name": "my-interactive-prototyping",
-      "title": "交互原型"
-    },
-    {
-      "name": "my-requirements-to-prd",
-      "title": "产品需求文档"
-    },
-    {
-      "name": "my-prd-to-dev-spec",
-      "title": "技术方案与开发规格"
-    },
-    {
-      "name": "my-test-acceptance",
-      "title": "测试计划与验收"
-    }
+    {"name": "my-project-init", "title": "项目初始化"},
+    {"name": "my-requirements-specification", "title": "需求分析"},
+    {"name": "my-review-artifact", "title": "产物评审"},
+    {"name": "my-interactive-prototyping", "title": "交互原型"},
+    {"name": "my-requirements-to-prd", "title": "产品需求文档"},
+    {"name": "my-prd-to-dev-spec", "title": "技术方案与开发规格"},
+    {"name": "my-test-acceptance", "title": "测试计划与验收"},
+    {"name": "my-engineering-delivery", "title": "工程拆分与交付"},
+    {"name": "my-implement-code", "title": "编码实施"},
+    {"name": "my-review-code", "title": "代码评审"}
   ],
   "steps": {
     "初始化与章程": {
       "input": "项目根目录、技术栈及已有工程约定",
       "output": "核对项目参数，审阅并合入适用的工程规范。",
-      "skills": [
-        "my-project-init"
-      ]
+      "skills": ["my-project-init"]
     },
     "需求及评审": {
       "input": "业务目标、使用场景、现有规则与边界",
       "output": "写出可验收的需求条款，评审后记录基线版本和未决问题。",
-      "skills": [
-        "my-requirements-specification",
-        "my-review-artifact"
-      ]
+      "skills": ["my-requirements-specification", "my-review-artifact"]
     },
     "原型及评审": {
       "input": "已确认的需求范围和角色权限",
       "output": "验证主流程、异常和空状态，记录确认过的交互原型版本。",
-      "skills": [
-        "my-interactive-prototyping",
-        "my-review-artifact"
-      ]
+      "skills": ["my-interactive-prototyping", "my-review-artifact"]
     },
     "PRD及评审": {
       "input": "需求基线和对应的已确认原型",
       "output": "将规则、页面和验收条件逐项对齐，评审后形成 PRD 基线。",
-      "skills": [
-        "my-requirements-to-prd",
-        "my-review-artifact"
-      ]
+      "skills": ["my-requirements-to-prd", "my-review-artifact"]
     },
     "技术及数据设计评审": {
       "input": "需求基线、已确认原型、PRD 基线及工程规范",
       "output": "确定模块职责、接口、数据关系与回滚方案，复核数据所有权和设计复杂度。",
-      "skills": [
-        "my-prd-to-dev-spec",
-        "my-review-artifact"
-      ]
+      "skills": ["my-prd-to-dev-spec", "my-review-artifact"]
     },
     "测试计划用例及评审": {
       "input": "需求条款、开发规格和风险清单",
       "output": "在编码前评审测试计划及用例，补齐并发、权限和异常场景。",
-      "skills": [
-        "my-test-acceptance",
-        "my-review-artifact"
-      ]
+      "skills": ["my-test-acceptance", "my-review-artifact"]
     },
     "工程拆分": {
       "input": "已评审的开发规格和测试计划",
       "output": "建立工作项，明确负责人、依赖、交接证据和完成条件。",
-      "skills": []
+      "skills": ["my-engineering-delivery"]
     },
     "实施与自测": {
       "input": "已领取的工作项、工程规范和对应测试用例",
       "output": "按约定边界实施，提交代码差异、自测命令和实际结果。",
-      "skills": []
+      "skills": ["my-implement-code"]
     },
     "代码评审": {
       "input": "待审代码版本、开发规格和自测记录",
       "output": "逐项记录问题位置、影响和复验条件。阻断项退回实施，修订后重新评审。",
-      "skills": []
+      "skills": ["my-review-code"]
     },
     "独立测试": {
       "input": "通过评审的代码版本、用例及隔离测试环境",
       "output": "记录环境、执行结果与失败证据，把可复现缺陷交给实施人。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-test-acceptance"]
     },
     "修复与回归": {
       "input": "缺陷复现步骤、失败记录及受影响范围",
       "output": "修复后复测原用例并回归关联功能，保留修复前后的两次记录。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-implement-code", "my-review-code", "my-test-acceptance"]
     },
     "业务验收": {
       "input": "目标版本、验收条件、实测报告及遗留风险",
       "output": "请业务负责人确认接收范围和依据。未通过的条款退回修订与复测。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-test-acceptance"]
     },
     "交付与规格归档": {
       "input": "有效评审、当前上游版本及已验收的工作项",
       "output": "按验收证据归档有效版本，导出交付包，核对原文与摘要。",
-      "skills": []
+      "skills": ["my-engineering-delivery"]
     },
     "复盘": {
       "input": "交付记录、缺陷及验收反馈",
       "output": "记录改进项和负责人，把可复用的检查加入下轮计划。",
-      "skills": []
+      "skills": ["my-engineering-delivery"]
     },
     "目标与增量": {
       "input": "本次目标与已有规格或 PRD",
       "output": "明确新增、变更和受影响条款，约定验收条件。",
-      "skills": [
-        "my-requirements-specification",
-        "my-review-artifact"
-      ]
+      "skills": ["my-requirements-specification", "my-review-artifact"]
     },
     "适用设计": {
       "input": "已确认的需求增量、已有原型和工程约束",
       "output": "按影响范围更新原型、PRD 和开发规格。只有外部 PRD 时可先做限定范围的技术草案。",
-      "skills": [
-        "my-interactive-prototyping",
-        "my-requirements-to-prd",
-        "my-prd-to-dev-spec",
-        "my-review-artifact"
-      ]
+      "skills": ["my-interactive-prototyping", "my-requirements-to-prd", "my-prd-to-dev-spec", "my-review-artifact"]
     },
     "测试计划": {
       "input": "验收条件与受影响的设计",
       "output": "为变更条款设计正反用例，确定回归范围并完成评审。",
-      "skills": [
-        "my-test-acceptance",
-        "my-review-artifact"
-      ]
+      "skills": ["my-test-acceptance", "my-review-artifact"]
     },
     "任务": {
       "input": "评审后的方案、交付范围和用例",
       "output": "按依赖建立工作项，写清负责人和提交证据。",
-      "skills": []
+      "skills": ["my-engineering-delivery"]
     },
     "实现与自测": {
       "input": "工作项、适用规格和工程约定",
       "output": "实施改动，提交代码版本、自测结果和对应条款。",
-      "skills": []
+      "skills": ["my-implement-code"]
     },
     "复评独测": {
       "input": "代码差异、自测记录与已评审用例",
       "output": "独立评审并执行回归。出现缺陷时回到实现与自测，再复评。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-review-code", "my-test-acceptance"]
     },
     "验收归档": {
       "input": "目标版本、评审记录和验收证据",
       "output": "由负责人核对结果，归档获准的有效版本并导出交付包。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-test-acceptance", "my-engineering-delivery"]
     },
     "复现与影响": {
       "input": "问题描述、复现步骤和预期行为",
       "output": "确认触发条件和影响边界。涉及权限或跨模块写入时改走完整流程。",
-      "skills": []
+      "skills": ["my-implement-code"]
     },
     "修复与自测": {
       "input": "稳定复现的问题和允许修改的范围",
       "output": "完成最小修复，记录修复前后的行为及回归结果。",
-      "skills": []
+      "skills": ["my-implement-code"]
     },
     "适用复核": {
       "input": "修复差异、复现用例和自测结果",
       "output": "检查遗漏和回归风险。复核失败时回到修复与自测。",
-      "skills": []
+      "skills": ["my-review-code"]
     },
     "接收": {
       "input": "修复版本与复核记录",
       "output": "按原步骤验证预期行为，记录接收结论并关闭工作项。",
-      "skills": [
-        "my-test-acceptance"
-      ]
+      "skills": ["my-test-acceptance"]
     }
   }
 }

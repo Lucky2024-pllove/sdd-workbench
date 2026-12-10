@@ -2,7 +2,7 @@
 
 **面向 AI 编程 Agent 的规格驱动开发工作台。** 从需求、原型、设计到实现和验收，各阶段都可以使用可独立安装的 Skill。个人可以本地使用，团队可以在工作台登记产物版本、交接任务和提交评审。领域本体贯穿各阶段，让一条业务规则能追溯到相应的交互、代码和测试证据。
 
-当前公开候选版本 **0.1.0rc3** 提供七个 Skill、Python CLI 和浏览器工作台。Python 发行包名为 `my-ai-project-spec`，命令为 `sdd`。
+当前公开候选版本 **0.1.0rc4** 提供十个 Skill、Python CLI 和浏览器工作台。Python 发行包名为 `my-ai-project-spec`，命令为 `sdd`。
 
 [GitHub 仓库](https://github.com/Lucky2024-pllove/sdd-workbench) · [Windows 快速开始](#windows-快速开始) · [English](README.en.md)
 
@@ -24,7 +24,7 @@
 
 **一个贯穿需求与验收的例子。** 登录验证码只能成功消费一次。需求写明两个独立请求同时提交时只能有一个成功。原型给出已消费后的提示，技术设计把校验与消费放进同一原子操作，代码在验证码所属模块执行写入。验收时同步发起两个请求，核对成功回执、持久化消费和授权的次数。响应丢失后，用原请求重试还应取得原回执。工程内可运行 `python -m examples.one_time_code --rounds 100` 复验后端行为。[可执行案例](examples/README.md) · [登录产物追踪图](examples/README.md#在工作台查看验证码登录的-skill-产物)
 
-## 七个 Skill 如何分工
+## 十个 Skill 如何分工
 
 | 阶段 | Skill | 本体方法如何体现在交付物里 |
 |---|---|---|
@@ -35,6 +35,9 @@
 | PRD | `my-requirements-to-prd` | 对齐需求与原型里的对象、动作和拒绝结果，记录冲突和版本决定 |
 | 技术设计 | `my-prd-to-dev-spec` | 将对象关系映射到 ER 图、表键和约束，明确事务与事件幂等边界 |
 | 测试验收 | `my-test-acceptance` | 把不变量、非法状态、越权、并发与补偿写成有可观察期望的用例 |
+| 工程交付 | `my-engineering-delivery` | 在工作包中明确负责人、可写范围、停止条件和回退安排 |
+| 编码 | `my-implement-code` | 在所属模块落实写入规则，保留旧版失败与修复通过的回归证据 |
+| 代码评审 | `my-review-code` | 沿真实调用链核对数据所有者、约束和测试，给出可复验的问题 |
 
 Skill 可按需单独安装。产物评审会在多个阶段重复进行，测试计划可在编码前开始。轻量、标准和完整路线的阶段顺序、输入及交接要求见工作台顶部「流程指南」。[流程图与使用说明](docs/skills.md#项目工作流程图)
 
@@ -61,7 +64,7 @@ Skill 可按需单独安装。产物评审会在多个阶段重复进行，测�
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\dist\my_ai_project_spec-0.1.0rc3-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\dist\my_ai_project_spec-0.1.0rc4-py3-none-any.whl
 .\.venv\Scripts\sdd.exe --version
 ```
 
@@ -181,10 +184,10 @@ python -m examples.versioned_review
 | 路径 | 内容 |
 |---|---|
 | `src/my_ai_project_spec/`、`web/` | Python 业务核心、CLI、FastAPI 及 Vue 3 + TypeScript 工作台 |
-| `assets/` | 七个 Skill 的构建清单、专用与共享源、模板、来源记录和评测 |
+| `assets/` | 十个 Skill 的构建清单、专用与共享源、模板、来源记录和评测 |
 | `docs/` | 安装、使用、部署和验证说明 |
 | `tests/`、`examples/`、`tools/` | 回归、可执行业务案例、构建与迁移工具 |
-| `dist/` | 本地生成的 wheel、七个独立 ZIP 和 SHA-256 清单 |
+| `dist/` | 本地生成的 wheel、十个独立 ZIP 和 SHA-256 清单 |
 
 由维护者和 Agent 显式推进工作流，团队状态通过刷新读取。跨项目组织、统一登录和实时共同编辑属于后续范围。
 

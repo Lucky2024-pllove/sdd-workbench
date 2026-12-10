@@ -23,7 +23,7 @@ function introduction() {
     <div class="intro-wrap">
       <div class="intro-copy">
         <h1 id="intro-title">让 AI 按规格交付，<br>让评审有据可查</h1>
-        <p>用 7 个可独立安装的 Skill，把需求、设计、代码和验收证据串起来。个人可以在本地使用，团队可以在线交接和评审。</p>
+        <p>用 10 个可独立安装的 Skill，把需求、设计、代码和验收证据串起来。个人可以在本地使用，团队可以在线交接和评审。</p>
         <div class="intro-actions">
           <a class="intro-primary" href="${example}">查看交付示例 <span aria-hidden="true">→</span></a>
           <a class="intro-secondary" href="#windows-快速开始">本地快速开始</a>

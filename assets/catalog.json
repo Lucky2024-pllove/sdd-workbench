@@ -1,7 +1,31 @@
 {
-  "version": "0.1.0rc3",
+  "version": "0.1.0rc4",
   "distribution": "public",
   "skills": {
+    "my-engineering-delivery": {
+      "origin": "product-to-delivery-lifecycle-skills-v1.1.0/engineering-delivery",
+      "files": [
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "references/adr-architecture.md",
+        "references/agent-compatibility.md",
+        "references/agile-iteration.md",
+        "references/ai-agent-execution.md",
+        "references/database-change-control.md",
+        "references/dod-quality-gates.md",
+        "references/mermaid-compatibility.md",
+        "references/release-handoff.md",
+        "references/team-workflow.md",
+        "SKILL.en.md",
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core",
+        "lifecycle"
+      ],
+      "rights": "Upstream suite v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes under MIT; see LICENSE and FRAMEWORK-LICENSE. Work-item coordination, architecture decisions, and quality checks are new SDD Workbench references."
+    },
     "my-interactive-prototyping": {
       "origin": "product-to-delivery-lifecycle-skills-v1.1.0/interactive-prototyping",
       "files": [
@@ -25,7 +49,7 @@
         "core",
         "lifecycle"
       ],
-      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+      "rights": "Upstream suite v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes under MIT; see LICENSE and FRAMEWORK-LICENSE."
     },
     "my-prd-to-dev-spec": {
       "origin": "product-to-delivery-lifecycle-skills-v1.1.0/prd-to-dev-spec",
@@ -49,7 +73,7 @@
         "core",
         "lifecycle"
       ],
-      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+      "rights": "Upstream suite v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes under MIT; see LICENSE and FRAMEWORK-LICENSE."
     },
     "my-requirements-specification": {
       "origin": "product-to-delivery-lifecycle-skills-v1.1.0/requirements-specification",
@@ -72,7 +96,7 @@
         "core",
         "lifecycle"
       ],
-      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+      "rights": "Upstream suite v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes under MIT; see LICENSE and FRAMEWORK-LICENSE."
     },
     "my-requirements-to-prd": {
       "origin": "product-to-delivery-lifecycle-skills-v1.1.0/requirements-to-prd",
@@ -94,7 +118,29 @@
         "core",
         "lifecycle"
       ],
-      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+      "rights": "Upstream suite v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes under MIT; see LICENSE and FRAMEWORK-LICENSE."
+    },
+    "my-implement-code": {
+      "origin": "new",
+      "files": [
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core"
+      ],
+      "rights": "New SDD Workbench instructions and fixtures under MIT; see FRAMEWORK-LICENSE."
+    },
+    "my-review-code": {
+      "origin": "new",
+      "files": [
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core"
+      ],
+      "rights": "New SDD Workbench instructions and fixtures under MIT; see FRAMEWORK-LICENSE."
     },
     "my-project-init": {
       "origin": "new",
@@ -119,7 +165,7 @@
       "groups": [
         "core"
       ],
-      "rights": "New SDD Workbench material under MIT."
+      "rights": "New SDD Workbench material under MIT; see FRAMEWORK-LICENSE."
     },
     "my-test-acceptance": {
       "origin": "new",
@@ -130,7 +176,7 @@
       "groups": [
         "core"
       ],
-      "rights": "New SDD Workbench material under MIT."
+      "rights": "New SDD Workbench material under MIT; see FRAMEWORK-LICENSE."
     }
   },
   "groups": {

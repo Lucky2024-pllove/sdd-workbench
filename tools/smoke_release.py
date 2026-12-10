@@ -76,7 +76,7 @@ with TestClient(make_app(Store('app.db', 'smoke'), Path.cwd()), base_url='http:/
     })
     assert refreshed.status_code == 200 and 'pending_inputs' not in refreshed.json()['workflow']
     skills = api.get('/api/skills', headers=headers).json()
-    assert len(skills) == 7
+    assert len(skills) == 10
     for skill in skills:
         name = skill['name']
         zipped = api.get('/api/skills/' + name + '/download', headers=headers)

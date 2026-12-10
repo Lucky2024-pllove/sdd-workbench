@@ -7,7 +7,7 @@ Use this reference when converting a PRD with MVP/V1, roadmap, backlog, Sprint, 
 - Preserve the PRD's version boundaries while adding technical detail.
 - Make sure every FR/AC has a delivery home: version, iteration, backlog, or out of scope.
 - Connect version planning to modules, APIs, data work, tests, and task confirmation.
-- Prepare clean handoff to the engineering owner.
+- Prepare clean handoff to `my-engineering-delivery`.
 
 ## Required Mapping
 
