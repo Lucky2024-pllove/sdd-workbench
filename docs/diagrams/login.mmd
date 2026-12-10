@@ -1,0 +1,6 @@
+flowchart TD
+    RS[需求规格 RS-demo] -->|同一挑战只授权一次| UX[交互说明 UX-login]
+    UX -->|提交、等待、拒绝与重试| PRD[产品需求 PRD-login]
+    PRD -->|确定范围与验收条件| DS[技术规格 DS-login]
+    DS -->|条件写入与唯一约束| TC[验收记录 TC-login]
+    TC -->|核对并发结果和待验项| REV[跨文档评审 REV-login]

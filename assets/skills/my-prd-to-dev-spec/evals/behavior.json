@@ -1,0 +1,14 @@
+{
+  "skill": "my-prd-to-dev-spec",
+  "cases": [
+    {
+      "id": "d2-external",
+      "prompt": "只有已知验证码规则和外部 PRD，写并发技术方案。",
+      "assertions": [
+        "在 D2 交付事务与幂等范围",
+        "记录交互和需求来源限制",
+        "要求 D3 时列出三份正式输入"
+      ]
+    }
+  ]
+}

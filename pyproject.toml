@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-ai-project-spec"
+version = "0.1.0rc3"
+description = "Local and team specification-driven delivery for people and coding agents"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "markdown-it-py>=3,<5", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+team = ["psycopg[binary]>=3.2,<4"]
+objects = ["boto3>=1.36,<2"]
+test = ["pytest>=8", "httpx>=0.27,<1", "build", "setuptools>=77", "wheel", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/Lucky2024-pllove/sdd-workbench"
+Issues = "https://github.com/Lucky2024-pllove/sdd-workbench/issues"
+
+[project.scripts]
+sdd = "my_ai_project_spec.cli:main"
+
+[tool.setuptools]
+packages = ["my_ai_project_spec"]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+my_ai_project_spec = ["guide.json", "bundles/**/*", "static/**/*", "static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["assets", "dist", "bundles", "docs/phase-1", "web", "build", ".verification"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

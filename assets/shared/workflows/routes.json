@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "modes": {
+    "light": [
+      "复现与影响",
+      "修复与自测",
+      "适用复核",
+      "接收"
+    ],
+    "standard": [
+      "目标与增量",
+      "适用设计",
+      "测试计划",
+      "任务",
+      "实现与自测",
+      "复评独测",
+      "验收归档"
+    ],
+    "full": [
+      "初始化与章程",
+      "需求及评审",
+      "原型及评审",
+      "PRD及评审",
+      "技术及数据设计评审",
+      "测试计划用例及评审",
+      "工程拆分",
+      "实施与自测",
+      "代码评审",
+      "独立测试",
+      "修复与回归",
+      "业务验收",
+      "交付与规格归档",
+      "复盘"
+    ]
+  },
+  "riskTriggers": [
+    "跨模块写入",
+    "并发不变量",
+    "权限",
+    "不可逆迁移",
+    "重大NFR",
+    "治理强制独评"
+  ],
+  "formalInputs": {
+    "P2": {
+      "requirements": "Confirmed",
+      "prototype": "Confirmed"
+    },
+    "P3": {
+      "requirements": "Baselined",
+      "prototype": "Confirmed"
+    },
+    "D3": {
+      "requirements": "Baselined",
+      "prototype": "Confirmed",
+      "prd": "Baselined"
+    },
+    "E3": {
+      "devSpec": "Confirmed",
+      "testEvidence": "Verified",
+      "environmentOwner": "Assigned",
+      "releaseAuthority": "Granted"
+    }
+  },
+  "externalInputs": {
+    "P1": "任一材料可作就绪审计",
+    "P2": "缺正式输入仅 Draft",
+    "D1": "任一来源可审计缺口",
+    "D2": "明确工程目标可交限定草案",
+    "E1": "定向治理",
+    "E2": "实施计划"
+  }
+}

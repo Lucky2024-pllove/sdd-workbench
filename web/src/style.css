@@ -1,0 +1,151 @@
+:root {
+  font-family: Inter, "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-meta: .75rem;
+  --font-note: .8125rem;
+  --font-body: .875rem;
+  --font-item: .9375rem;
+  --font-section: 1rem;
+  --font-title: 1.125rem;
+  --font-display: 1.5rem;
+  --canvas: #f7f8fa;
+  --surface: #fff;
+  --subtle: #f3f5f7;
+  --ink: #283449;
+  --text: #374357;
+  --muted: #626e80;
+  --line: #e3e7ed;
+  --control-border: #cbd2dc;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #f1f6ff;
+  --accent-border: #93b8fa;
+  color: var(--text);
+  background: var(--canvas);
+  font-synthesis: none;
+}
+* {box-sizing: border-box}
+body {margin: 0; min-width: 280px; font-size: var(--font-body); line-height: 1.55}
+button, input, textarea, select {font: inherit}
+button, input, select, textarea {accent-color: var(--accent)}
+button {display: inline-flex; align-items: center; justify-content: center; gap: .52rem; cursor: pointer; color: inherit; border: 0; background: transparent; font-weight: 600; transition: background .15s, border-color .15s, transform .15s}
+button:enabled:active {transform: translateY(1px)}
+button:disabled {opacity: .45; cursor: default}
+button, input, select, textarea {border-radius: 6px}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
+button svg, h2 svg, h4 svg, .search svg, header svg, .context svg, .member-chip svg, .brand svg {width: 18px; height: 18px; stroke-width: 1.7; flex-shrink: 0}
+h1, h2, h3, h4, p, ul, ol, dl, dd {margin: 0}
+h1, h2, h3, h4 {color: var(--ink); font-weight: 600; line-height: 1.4}
+h2, h4 {display: flex; align-items: center; gap: 9px}
+h2 {font-size: var(--font-section)}
+h2 svg, h4 svg {color: var(--muted)}
+h3 {font-size: var(--font-title); margin: .5rem 0}
+h4 {font-size: var(--font-body)}
+p, small, .muted {color: var(--muted); line-height: 1.65}
+small {display: block; font-size: var(--font-note); font-weight: 400}
+code, pre {font: var(--font-note)/1.6 "IBM Plex Mono", Consolas, ui-monospace, monospace}
+strong {font-weight: 600}
+ul {list-style: none; padding: 0}
+.avatar {display: inline-grid; place-items: center; flex-shrink: 0; width: 35px; height: 35px; font-size: var(--font-body); font-weight: 650; border-radius: 9px; color: var(--text); background: var(--subtle)}
+.row > .icon {margin-left: auto}
+.row, .toolbar, .actions, .assign, .eyeline {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px}
+.panel {background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(17px, 2.15vw, 30px); min-width: 0}
+.stack {display: flex; flex-direction: column; align-items: stretch; gap: 20px}
+.project-strip {display: flex; position: relative; overflow: hidden; isolation: isolate; align-items: center; gap: 16px; min-height: 96px; padding: 20px 25px; border-radius: 11px; background: var(--surface); border: 1px solid var(--line)}
+.project-strip:after {content: ""; z-index: -1; position: absolute; right: -13px; top: -110px; width: 170px; height: 260px; opacity: .55; transform: rotate(38deg); background: repeating-linear-gradient(90deg, transparent 0 12px, var(--line) 12px 13px)}
+.strip-icon {background: var(--subtle); display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 9px; flex-shrink: 0}
+.strip-icon svg {width: 20px; color: var(--text)}
+.project-strip code, .project-strip strong {font-size: var(--font-item)}
+fieldset {min-width: 0; padding: 0; margin: 0; border: 0}
+legend, label {font-size: var(--font-body); font-weight: 580}
+legend {padding: 0; margin-bottom: 11px}
+label:not(.choice,.skill,.inline,.check,.search) {display: flex; flex-direction: column; gap: 8px}
+select, input:not([type=checkbox]), textarea {width: 100%; min-width: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--control-border); padding: 10px 12px; font-size: var(--font-body)}
+input[type=checkbox] {width: 16px; height: 16px; flex-shrink: 0; margin: 0}
+textarea {resize: vertical}
+input::placeholder, textarea::placeholder {color: var(--muted)}
+label.inline, .check, .choice, .search, .member-chip {display: inline-flex; align-items: center; gap: 8px}
+label.inline {color: var(--muted); font-size: var(--font-note)}
+.inline select {width: auto; font-size: var(--font-body)}
+.choices {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px}
+.choice {min-height: 44px; border: 1px solid var(--line); padding: 10px 12px; border-radius: 7px; cursor: pointer}
+.choice.chosen {background: var(--surface); border-color: var(--accent-border)}
+.search {flex: 1; max-width: 440px; min-width: 130px; background: var(--canvas); padding-left: 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted)}
+.search input:not([type=checkbox]) {border: 0; background: transparent}
+dt {color: var(--muted)}
+dd {font-weight: 600}
+.primary, .secondary, .danger {min-height: 42px; padding: 9px 15px; font-size: var(--font-body)}
+.primary {background: var(--accent); color: #fff}
+.primary:enabled:hover {background: var(--accent-hover)}
+.primary:disabled {background: var(--subtle); color: var(--muted); opacity: 1}
+.secondary {background: var(--surface); border: 1px solid var(--control-border)}
+.secondary:enabled:hover, .icon:hover {background: var(--subtle)}
+.danger {background: #8a392c; color: white}
+.link {color: var(--accent-hover); font-size: var(--font-body); padding: 8px 2px}
+.link:hover {text-decoration: underline}
+.icon {width: 35px; height: 35px; flex-shrink: 0}
+.badge {display: inline-flex; align-items: center; gap: 6px; border-radius: 5px; background: var(--subtle); color: var(--text); padding: 3px 7px; font-size: var(--font-meta); white-space: nowrap; font-weight: 600}
+.warn {background: #f9e8cf; color: #754b1d}
+.file-list {max-height: 440px; overflow: auto}
+.file-list li, .members li {display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line)}
+.file-list code {overflow-wrap: anywhere}
+.self-end {align-self: flex-end}
+pre {max-height: 350px; overflow: auto; padding: 12px; background: var(--canvas); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere}
+summary {cursor: pointer}
+.grant-panel {border: 1px solid var(--line); border-radius: 8px; padding: 13px}
+.grant-panel summary {font-weight: 600; font-size: var(--font-body)}
+.grant-panel summary svg {vertical-align: middle; width: 17px; margin-right: 4px}
+.grant-panel[open] > .stack {margin-top: 17px}
+.reference {display: block; padding: 10px 0; overflow-wrap: anywhere; user-select: all}
+.problem {padding: 12px 16px; font-size: var(--font-body); color: #803323; background: #f9ebe5; border: 1px solid #edcdbd; border-radius: 7px; word-break: break-word}
+.metrics {display: grid; grid-template-columns: repeat(4,1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden}
+.metrics button {align-items: flex-start; flex-direction: column; padding: 16px 22px; border-radius: 0; border-right: 1px solid var(--line)}
+.metrics button:last-child {border-right: 0}
+.metrics button:hover, .item-list button:hover {background: var(--canvas)}
+.metrics .on {box-shadow: inset 0 -2px var(--accent); color: var(--accent-hover)}
+.metrics button span {display: inline-flex; gap: 7px; align-items: center; font-size: var(--font-note); color: var(--muted)}
+.metrics b {font-size: var(--font-display); font-weight: 580; line-height: 1.2}
+.dot {width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #98a2b3}
+.dot.doing {background: var(--accent)}
+.dot.review {background: #b18437}
+.dot.done {background: #528659}
+.check {white-space: nowrap}
+.item-list button {width: 100%; text-align: left; justify-content: space-between; gap: 12px; background: var(--surface); padding: 14px 6px; border-top: 1px solid var(--line); border-radius: 0}
+.item-main {flex: 1; min-width: 0}
+.item-main small {font: var(--font-meta)/1.7 Consolas, monospace}
+.item-main strong {overflow-wrap: anywhere}
+.member-chip {font-size: var(--font-note); color: var(--muted)}
+.member-chip svg {width: 14px}
+.empty {padding: 25px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: var(--muted); font-size: var(--font-body)}
+.empty > svg {width: 30px; height: 30px; color: #8894a6; margin-bottom: 6px}
+.empty strong {color: var(--text)}
+.members li {align-items: center}
+.members .link {margin-left: auto}
+.actions {justify-content: flex-end}
+.eyeline {justify-content: flex-start; color: var(--muted)}
+.multiline {white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--font-body)}
+.assign {align-items: flex-end}
+.assign label {flex: 1}
+.evidence {padding: 14px; background: var(--canvas); border-radius: 8px}
+.evidence h4, .history p {margin-bottom: 5px}
+.history {padding: 0 0 0 18px; margin: 14px 0 0; border-left: 1px solid var(--line); list-style: none}
+.history li {padding: 0 0 14px; position: relative; font-size: var(--font-note)}
+.history li:before {content: ""; position: absolute; width: 7px; height: 7px; background: #8593a8; left: -22px; top: 5px; border-radius: 50%}
+@media(max-width:720px) {
+  .metrics button {padding: 11px}
+  .metrics b {font-size: 1.25rem}
+  .project-strip {min-height: 82px; padding: 14px}
+  .choices {gap: 6px}
+  .member-chip {display: none}
+}
+@media(max-width:400px) {
+  .choice {padding: 8px; font-size: var(--font-note)}
+  .item-list > li > button {gap: 6px}
+  .members li {flex-wrap: wrap}
+}
+@media(max-width:360px) {
+  .metrics button {padding: 9px 5px}
+  .metrics button span {gap: 4px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {transition-duration: 0s !important; animation: none !important}
+}

@@ -1,0 +1,13 @@
+{
+  "skill": "my-interactive-prototyping",
+  "cases": [
+    {
+      "id": "role-state",
+      "prompt": "未确认的评审授权需求，制作正式高保真。",
+      "assertions": [
+        "仅交探索草案，标明假设",
+        "给出无审批权、撤权和已处理界面状态"
+      ]
+    }
+  ]
+}

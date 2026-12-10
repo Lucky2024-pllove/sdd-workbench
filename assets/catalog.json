@@ -1,0 +1,158 @@
+{
+  "version": "0.1.0rc3",
+  "distribution": "public",
+  "skills": {
+    "my-interactive-prototyping": {
+      "origin": "product-to-delivery-lifecycle-skills-v1.1.0/interactive-prototyping",
+      "files": [
+        "agents/openai.yaml",
+        "assets/prototype-shell.html",
+        "evals/evals.json",
+        "evals/fixtures/invalid-style.html",
+        "evals/fixtures/merge/part-001.md",
+        "evals/fixtures/merge/part-002.md",
+        "evals/fixtures/valid-high-fidelity.html",
+        "references/high-fidelity-quality-gate.md",
+        "references/interaction-handoff-template.md",
+        "references/prototype-build-rules.md",
+        "scripts/assemble_html_prototype.py",
+        "scripts/validate_prototype.py",
+        "SKILL.en.md",
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core",
+        "lifecycle"
+      ],
+      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+    },
+    "my-prd-to-dev-spec": {
+      "origin": "product-to-delivery-lifecycle-skills-v1.1.0/prd-to-dev-spec",
+      "files": [
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "references/agile-iteration.md",
+        "references/ai-implementation.md",
+        "references/database-script-spec.md",
+        "references/dev-spec-structure.md",
+        "references/function-detail-guide.md",
+        "references/mermaid-compatibility.md",
+        "references/pseudocode-guide.md",
+        "references/task-confirmation.md",
+        "references/test-case-design.md",
+        "SKILL.en.md",
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core",
+        "lifecycle"
+      ],
+      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+    },
+    "my-requirements-specification": {
+      "origin": "product-to-delivery-lifecycle-skills-v1.1.0/requirements-specification",
+      "files": [
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "references/acceptance-testing.md",
+        "references/ai-requirements-patterns.md",
+        "references/diagram-guide.md",
+        "references/mermaid-compatibility.md",
+        "references/methodology.md",
+        "references/requirement-decomposition.md",
+        "references/requirements-specification-structure.md",
+        "references/solution-feasibility.md",
+        "SKILL.en.md",
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core",
+        "lifecycle"
+      ],
+      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+    },
+    "my-requirements-to-prd": {
+      "origin": "product-to-delivery-lifecycle-skills-v1.1.0/requirements-to-prd",
+      "files": [
+        "agents/openai.yaml",
+        "evals/evals.json",
+        "references/acceptance-testing.md",
+        "references/agile-iteration.md",
+        "references/ai-prd-patterns.md",
+        "references/diagram-guide.md",
+        "references/mermaid-compatibility.md",
+        "references/README.en.md",
+        "references/README.md",
+        "SKILL.en.md",
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core",
+        "lifecycle"
+      ],
+      "rights": "Adapted from product-to-delivery lifecycle skills v1.1.0 Draft under MIT, Copyright (c) 2026 Lucky-WPL. SDD Workbench changes are MIT."
+    },
+    "my-project-init": {
+      "origin": "new",
+      "files": [
+        "SKILL.md",
+        "templates/AGENTS.md",
+        "templates/project-spec.md",
+        "templates/项目参数清单.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core"
+      ],
+      "rights": "New SDD Workbench material under MIT."
+    },
+    "my-review-artifact": {
+      "origin": "new",
+      "files": [
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core"
+      ],
+      "rights": "New SDD Workbench material under MIT."
+    },
+    "my-test-acceptance": {
+      "origin": "new",
+      "files": [
+        "SKILL.md",
+        "evals/behavior.json"
+      ],
+      "groups": [
+        "core"
+      ],
+      "rights": "New SDD Workbench material under MIT."
+    }
+  },
+  "groups": {
+    "core": [
+      "references/handoff.md",
+      "references/ontology.md",
+      "workflows/routes.json",
+      "scripts/check_stage_inputs.py",
+      "FRAMEWORK-LICENSE"
+    ],
+    "lifecycle": [
+      "references/artifact-output-rules.md",
+      "references/business-logic-contract.md",
+      "references/diagram-review.md",
+      "references/output-recovery.md",
+      "references/production-pipeline-rules.md",
+      "references/structured-artifact-contract.md",
+      "scripts/merge_markdown_parts.py",
+      "scripts/prepare_artifact_workspace.py",
+      "scripts/validate_artifact_contract.py",
+      "schemas/artifact-envelope.schema.json",
+      "LICENSE"
+    ]
+  }
+}

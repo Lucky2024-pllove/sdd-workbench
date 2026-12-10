@@ -1,0 +1,25 @@
+{
+  "name": "my-ai-project-spec-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "diagrams": "node render-diagrams.mjs",
+    "build": "npm run diagrams && npm run typecheck && vite build"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.577.0",
+    "vue": "^3.5.30"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "beautiful-mermaid": "^1.1.3",
+    "markdown-it": "^14.3.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vue-tsc": "^3.2.5"
+  }
+}

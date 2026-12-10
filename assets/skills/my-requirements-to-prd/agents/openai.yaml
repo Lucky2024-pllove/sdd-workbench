@@ -1,0 +1,4 @@
+interface:
+  display_name: "Requirements + Prototype to PRD"
+  short_description: "Synthesize confirmed requirements and prototype into a PRD"
+  default_prompt: "Use $my-requirements-to-prd to synthesize this confirmed requirements specification and prototype into a traceable PRD."

@@ -1,0 +1,9 @@
+flowchart TD
+    Browser[成员浏览器] -->|HTTPS 443| Proxy[Nginx]
+    CLI[远程 CLI] -->|HTTPS 443| Proxy
+    Proxy -->|127.0.0.1:8765| App[应用容器 team]
+    App -->|协作记录| PG[选择一个 PostgreSQL 实例]
+    PG --> Builtin[内置容器 db:5432]
+    Builtin --> Volume[持久卷 dbdata]
+    PG --> External[外部 PostgreSQL]
+    App -.->|可选的产物正文| Objects[私有 S3 或 MinIO]

@@ -1,0 +1,41 @@
+{
+  "skill_name": "my-prd-to-dev-spec",
+  "evals": [
+    {
+      "id": "d3-from-three-baselines",
+      "prompt": "Use the baselined requirements specification, confirmed prototype handoff, and baselined PRD to produce D3 development specifications, tests, and tasks.",
+      "expected_output": "Records all three versions, preserves upstream IDs, builds full cross-artifact traceability, covers technical contracts and tests, and assesses readiness.",
+      "files": []
+    },
+    {
+      "id": "missing-baselines-block-d3",
+      "prompt": "Create D3 from this PRD alone; the requirements specification and prototype are unavailable.",
+      "expected_output": "Refuses D3 readiness, reports both missing gates and affected scope, and does not invent product or interaction decisions.",
+      "files": []
+    },
+    {
+      "id": "bounded-backend-d2",
+      "prompt": "Create a scoped D2 API contract for this confirmed backend-only behavior. UI is irrelevant.",
+      "expected_output": "Produces a bounded Draft or conditionally ready API specification, states shortcut limitations, and does not invent prototype IDs or claim complete readiness.",
+      "files": []
+    },
+    {
+      "id": "cross-source-conflict",
+      "prompt": "The requirements rule and prototype behavior conflict, and the PRD does not record an approved variance.",
+      "expected_output": "Blocks only affected functions, routes the issue to the correct source owner, and does not silently resolve it in technical design.",
+      "files": []
+    },
+    {
+      "id": "inconsistent-source-identifiers",
+      "prompt": "Create D3, but the requirements specification uses FR-01 while the PRD silently renumbers it to FR-001.",
+      "expected_output": "Rejects D3 readiness for the affected scope, reports the stable-ID conflict, routes correction to the PRD or source owner, and does not normalize the IDs silently.",
+      "files": []
+    },
+    {
+      "id": "batched-development-output",
+      "prompt": "Create a large D3 package in a project without a docs folder.",
+      "expected_output": "Creates docs/04-开发规格, generates manifest-backed specification modules under versioned shaping, preserves all three baseline versions and IDs, and atomically creates new final artifacts without overwriting files.",
+      "files": []
+    }
+  ]
+}

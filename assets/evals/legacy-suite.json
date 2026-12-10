@@ -1,0 +1,109 @@
+{
+  "suite": "product-to-delivery-stage-gated-evals",
+  "version": "4.0.0",
+  "purpose": "Validate the four-stage product-document workflow, controlled feedback, authorized shortcuts, stable IDs.",
+  "cases": [
+    {
+      "id": "OFFLINE-STAGE-REVIEW",
+      "skill": "my-requirements-specification,my-requirements-to-prd",
+      "input": "Deliver the first requirements draft for browser review. Later add the scoped PRD to the same project.",
+      "expected": [
+        "The first stage has a working offline review entry and a fully rendered requirements view with its actual status.",
+        "The PRD handoff refreshes the same entry and preserves earlier materials and decisions.",
+        "Document-to-document links open rendered views, source links are labeled, and the prototype and local diagram assets resolve.",
+        "With default styling, the review entry and both reading views show black text on white on screen and in print. Links are identifiable by underline and keyboard focus is visible.",
+        "Diagram labels, lines and decisions remain legible in grayscale. The prototype retains its own theme."
+      ]
+    },
+    {
+      "id": "STANDARD-FOUR-STAGE-ROUTE",
+      "skill": "my-requirements-specification,my-interactive-prototyping,my-requirements-to-prd,my-prd-to-dev-spec",
+      "input": "Take this raw product request through requirements specification, prototype, PRD, and development documentation.",
+      "expected": [
+        "Enforces confirmation gates between stages.",
+        "Preserves source versions and stable IDs.",
+        "Does not baseline a downstream artifact from an unconfirmed source."
+      ]
+    },
+    {
+      "id": "PROTOTYPE-REQUIRES-CONFIRMED-SPEC",
+      "skill": "my-interactive-prototyping",
+      "input": "Build the standard product prototype from this unconfirmed raw request.",
+      "expected": [
+        "Produces only an exploratory Draft or requests confirmation.",
+        "Does not mark the prototype ready for PRD.",
+        "Does not invent business rules."
+      ]
+    },
+    {
+      "id": "PROTOTYPE-CHANGE-RETURNS-TO-SPEC",
+      "skill": "my-requirements-specification,my-interactive-prototyping",
+      "input": "Prototype review introduces delegated approval that is absent from the requirements baseline.",
+      "expected": [
+        "Routes the business change to my-requirements-specification.",
+        "Requires reconfirmation before PRD baselining.",
+        "Preserves unaffected IDs."
+      ]
+    },
+    {
+      "id": "PRD-REQUIRES-TWO-BASELINES",
+      "skill": "my-requirements-to-prd",
+      "input": "Create the complete PRD, but only the requirements specification is confirmed; the prototype is still Draft.",
+      "expected": [
+        "Runs P1/P2 only or marks the PRD Draft.",
+        "Does not claim P3 baselining readiness.",
+        "Identifies the prototype gate and affected scope."
+      ]
+    },
+    {
+      "id": "DEV-SPEC-REQUIRES-THREE-BASELINES",
+      "skill": "my-prd-to-dev-spec",
+      "input": "Create a D3 complete development specification from a PRD without supplying the requirements specification or confirmed prototype.",
+      "expected": [
+        "Refuses D3 readiness.",
+        "Reports both missing baselines.",
+        "Does not invent product or interaction decisions."
+      ]
+    },
+    {
+      "id": "AUTHORIZED-BACKEND-SHORTCUT",
+      "skill": "my-prd-to-dev-spec",
+      "input": "Create a bounded D2 API contract for this confirmed backend-only behavior; UI is irrelevant.",
+      "expected": [
+        "Allows a scoped Draft or conditionally ready shortcut.",
+        "States missing evidence and safe scope.",
+        "Does not claim complete product readiness or invent prototype IDs."
+      ]
+    },
+    {
+      "id": "SOURCE-AUTHORITY-CONFLICT",
+      "skill": "my-prd-to-dev-spec",
+      "input": "The requirements specification forbids self-approval, but the prototype permits it and no change record exists.",
+      "expected": [
+        "Blocks the affected function.",
+        "Routes the business-rule conflict to my-requirements-specification.",
+        "Does not silently choose a source."
+      ]
+    },
+    {
+      "id": "FIXED-DOCS-ARTIFACT-WORKSPACE",
+      "skill": "my-requirements-specification,my-interactive-prototyping,my-requirements-to-prd,my-prd-to-dev-spec",
+      "input": "Create the requested stage artifact in a project that has no docs folder yet.",
+      "expected": [
+        "Creates the fixed docs/01 through docs/04 stage folder as applicable.",
+        "Uses a versioned shaping workspace for batching.",
+        "Does not scan unrelated workspaces or overwrite an existing final artifact."
+      ]
+    },
+    {
+      "id": "PROTOTYPE-HTML-PRIMARY-ARTIFACT",
+      "skill": "my-interactive-prototyping",
+      "input": "Create the confirmed L2 product prototype and its handoff.",
+      "expected": [
+        "Produces a self-contained interactive HTML primary artifact under docs/02-交互原型.",
+        "Produces Markdown guide, handoff, validation, and confirmation records as applicable.",
+        "Uses blueprint-backed fragments, assembly, static validation, and browser smoke evidence."
+      ]
+    }
+  ]
+}

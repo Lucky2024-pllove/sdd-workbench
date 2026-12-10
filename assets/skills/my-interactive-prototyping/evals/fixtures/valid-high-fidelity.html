@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunity review</title>
+  <style>
+    :root {
+      --background: #f5f3ee;
+      --surface: #ffffff;
+      --text: #24211d;
+      --accent: #9a5b16;
+      --radius: 3px;
+    }
+    [data-theme="dark"] {
+      --background: #1d1b18;
+      --surface: #292621;
+      --text: #f3efe7;
+      --accent: #e6a34f;
+    }
+    body { margin: 0; background: var(--background); color: var(--text); font-family: system-ui, sans-serif; }
+    main { max-width: 72rem; margin: auto; padding: 2rem; }
+    .toolbar, .card { display: flex; gap: 1rem; background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+    .card { margin-top: 1rem; flex-direction: column; }
+    button, input { border-radius: var(--radius); padding: .65rem .8rem; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 44rem) {
+      main { padding: 1rem; }
+      .toolbar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="toolbar">
+      <button id="theme-toggle" type="button">Switch light/dark theme</button>
+      <label for="search">Search opportunities</label>
+      <input id="search" name="search" value="Northwind renewal">
+    </div>
+    <section class="card" aria-labelledby="opportunity-title">
+      <h1 id="opportunity-title">Northwind renewal</h1>
+      <p>Review due today · Owner: Morgan Chen · Risk: Medium</p>
+      <button id="review-action" type="button">Start review</button>
+      <p id="feedback" role="status">Ready for review.</p>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('prototype-theme');
+    root.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.querySelector('#theme-toggle').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('prototype-theme', root.dataset.theme);
+    });
+    document.querySelector('#review-action').addEventListener('click', () => {
+      document.querySelector('#feedback').textContent = 'Review started successfully.';
+    });
+  </script>
+</body>
+</html>

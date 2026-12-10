@@ -1,0 +1,13 @@
+{
+  "skill": "my-requirements-specification",
+  "cases": [
+    {
+      "id": "concurrent-use",
+      "prompt": "两个请求同时提交一个验证码，怎样验收？",
+      "assertions": [
+        "区分消费成功与历史回执",
+        "检查同挑战恰一次副作用、角色、过期及并发反例"
+      ]
+    }
+  ]
+}

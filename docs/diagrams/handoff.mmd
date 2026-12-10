@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant O as 负责人
+    participant W as 团队工作台
+    participant D as 开发者
+    participant A as 本机 Agent
+    participant R as 评审人
+    O->>W: 创建并指派工作项
+    D->>W: 领取任务并下载 Skill
+    D->>A: 选择 Skill 并提供输入
+    A-->>D: 返回需求规格草稿
+    D->>W: 登记产物版本
+    W-->>D: 返回版本和摘要
+    D->>W: 引用版本并提交评审
+    R->>W: 核对原文与验收证据
+    alt 需要修订
+        R->>W: 退回并写明复验条件
+        D->>W: 登记新版本并重新提交
+    else 评审通过
+        R->>W: 确认产物并通过工作项
+        O->>W: 核对接收依据并归档
+    end

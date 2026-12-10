@@ -1,0 +1,20 @@
+{
+  "skill": "my-requirements-specification",
+  "evals": [
+    {
+      "id": "raw-input-to-specification",
+      "prompt": "Analyze this rough approval-workflow request and produce a requirements specification for confirmation. Do not create a prototype or PRD.",
+      "expected_output": "Produces a requirements specification with stable product IDs, scope, rules, NFRs, acceptance, open questions, traceability, and confirmation readiness without interface or implementation design."
+    },
+    {
+      "id": "prototype-change-loop",
+      "prompt": "The confirmed prototype shows that managers need delegated approval, which is absent from the baselined requirements specification. Update the affected requirement baseline.",
+      "expected_output": "Preserves stable IDs, records the prototype evidence and change impact, revises only affected requirements, and requires reconfirmation before downstream PRD baselining."
+    },
+    {
+      "id": "batched-specification-output",
+      "prompt": "Create a long requirements specification in this project; the docs folder does not exist.",
+      "expected_output": "Creates docs/01-需求规格说明书, uses a versioned shaping workspace with module plan/context/manifest, merges one new final version, and does not introduce PRD release decisions, UI design, or technical contracts."
+    }
+  ]
+}

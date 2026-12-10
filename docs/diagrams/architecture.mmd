@@ -1,0 +1,13 @@
+flowchart TD
+    Web[Vue 工作台] --> API[FastAPI]
+    Remote[团队 CLI] --> API
+    Local[本地 CLI] --> Core[Python 业务核心]
+    API --> Core
+    Core --> Personal[本地模式]
+    Core --> Team[团队模式]
+    Personal --> Files[项目文件与 Skill 安装]
+    Personal --> SQLite[SQLite 项目记录]
+    Team --> DB[项目数据库]
+    Team --> Packages[成员下载 Skill]
+    Files --> Agent[成员电脑上的 Agent]
+    Packages --> Agent

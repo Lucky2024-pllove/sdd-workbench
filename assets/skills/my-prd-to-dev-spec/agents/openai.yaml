@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Baselines to Dev Spec"
+  short_description: "Turn requirements, prototype and PRD into development specs"
+  default_prompt: "Use $my-prd-to-dev-spec to synthesize the baselined requirements specification, confirmed prototype, and baselined PRD into development specifications."

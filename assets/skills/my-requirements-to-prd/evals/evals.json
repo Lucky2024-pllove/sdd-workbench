@@ -1,0 +1,35 @@
+{
+  "skill_name": "my-requirements-to-prd",
+  "evals": [
+    {
+      "id": "complete-prd-from-two-baselines",
+      "prompt": "Use this baselined requirements specification and confirmed prototype handoff to create the complete PRD.",
+      "expected_output": "Selects P3, preserves product and interaction IDs, maps FR/AC to PAGE/FLOW/INT/STATE, records both source versions, validates conflicts, and produces a baseline-ready PRD.",
+      "files": []
+    },
+    {
+      "id": "draft-prototype-blocks-p3",
+      "prompt": "Create the complete PRD. The requirements specification is baselined, but the prototype remains Draft.",
+      "expected_output": "Does not mark P3 ready or baselined, identifies the prototype gate, and limits output to an audit or scoped Draft.",
+      "files": []
+    },
+    {
+      "id": "conflict-routes-to-owner",
+      "prompt": "The requirements specification prohibits self-approval, but the confirmed prototype permits it without an approved change record.",
+      "expected_output": "Blocks only affected PRD scope, routes the business-rule conflict to my-requirements-specification, and does not silently pick a source.",
+      "files": []
+    },
+    {
+      "id": "interaction-detail-does-not-rewrite-requirement",
+      "prompt": "The prototype adds a confirmation modal for a dangerous action while preserving all business behavior. Integrate it into the PRD.",
+      "expected_output": "Treats the modal as confirmed interaction evidence, preserves requirement IDs, updates mappings and acceptance references, and avoids unnecessary requirement revision.",
+      "files": []
+    },
+    {
+      "id": "batched-prd-output-folder",
+      "prompt": "Create a long P3 PRD in a project without a docs directory.",
+      "expected_output": "Creates docs/03-产品PRD, generates manifest-backed modules under versioned shaping, preserves authoritative AC wording and interaction IDs, and atomically creates a new PRD version without overwriting files.",
+      "files": []
+    }
+  ]
+}

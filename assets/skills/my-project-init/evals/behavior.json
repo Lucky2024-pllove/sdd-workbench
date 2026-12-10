@@ -1,0 +1,14 @@
+{
+  "skill": "my-project-init",
+  "cases": [
+    {
+      "id": "standalone-init",
+      "prompt": "已有 AGENTS.md 含自定义命令，只需要接入规范。",
+      "assertions": [
+        "输出候选差异、来源及未决字段",
+        "保留既有文件、核对受控授权",
+        "无 CLI 也能读三个随包模板并交接"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Prototyping"
+  short_description: "Turn confirmed requirements into validated prototype evidence"
+  default_prompt: "Use $my-interactive-prototyping to turn this confirmed requirements specification into a validated self-contained interactive HTML prototype, Markdown guide, and PRD handoff."

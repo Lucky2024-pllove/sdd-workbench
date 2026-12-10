@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求规格说明书"
+  short_description: "将原始需求系统分析为可确认、可追踪的正式需求规格基线"
+  default_prompt: "Use $my-requirements-specification to turn these raw requirements into a reviewable requirements specification."

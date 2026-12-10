@@ -1,0 +1,14 @@
+{
+  "skill": "my-test-acceptance",
+  "cases": [
+    {
+      "id": "run-history",
+      "prompt": "首轮并发用例失败，修复后通过，请完成验收。",
+      "assertions": [
+        "保留两轮 run、代码版本、缺陷和回归",
+        "报告分母和未测",
+        "缺业务签收时保持待确认"
+      ]
+    }
+  ]
+}

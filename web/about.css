@@ -1,0 +1,91 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font: 100%/1.7 Inter, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif; color: #374357; background: #f7f8fa }
+body { margin: 0 }
+a { color: #2258bf; text-underline-offset: .18em }
+a:hover { text-decoration: underline }
+a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px }
+.skip-link { position: fixed; z-index: 2; top: .75rem; left: .75rem; transform: translateY(-200%); padding: .55rem .9rem; background: #fff }
+.skip-link:focus-visible { transform: none }
+.site-header { background: #fff; border-bottom: 1px solid #e3e7ed }
+.site-wrap, .intro-wrap, .doc-layout { width: min(calc(100% - 3rem), 74rem); margin-inline: auto }
+.site-wrap { min-height: 4.5rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem }
+.site-brand, .site-nav a, .intro-actions a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; text-decoration: none }
+.site-brand { color: #15294c; font-weight: 750 }
+.brand-mark { display: grid; place-items: center; width: 2.25rem; height: 1.85rem; border-radius: .35rem; background: #255de3; color: #fff; font: 700 .6875rem/1 Consolas, monospace; letter-spacing: .04em }
+.site-nav { display: flex; align-items: center; gap: .5rem 1.5rem; font-size: .875rem }
+.site-deploy:hover { text-decoration: underline }
+.workbench-link { justify-content: center; padding: .35rem .85rem; border: 1px solid #bdcce4; border-radius: .45rem; color: #15294c; font-weight: 650 }
+.workbench-link:hover { background: #eff5ff }
+.intro { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(38rem, calc(100svh - 4.5rem), 54rem); border-bottom: 1px solid #d7e3f4; background: #edf4ff }
+.intro::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 42%; background: repeating-linear-gradient(0deg, transparent 0 31px, #a9c1e250 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #a9c1e250 31px 32px); mask-image: linear-gradient(to right, transparent, #000 72%) }
+.intro-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(1.75rem, 4.8vw, 4.5rem); padding-block: clamp(3rem, 8vw, 6rem) }
+.intro-copy h1 { margin: 0; color: #102447; font-size: clamp(2.15rem, 4.2vw, 4.125rem); font-weight: 750; line-height: 1.16; letter-spacing: -.055em }
+.intro-copy > p { max-width: 32rem; margin: 1.25rem 0 0; font-size: clamp(1rem, 1.25vw, 1.1875rem); color: #455774; line-height: 1.8; text-wrap: pretty }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 1.7rem }
+.intro-actions a { border-radius: .45rem; padding: .55rem .95rem; font-size: .9375rem; font-weight: 650; transition: background-color .15s, transform .15s }
+.intro-primary { background: #255de3; color: #fff }
+.intro-primary:hover { background: #1d4fc8; transform: translateY(-2px) }
+.intro-secondary { color: #21447c }
+.intro-secondary:hover { background: #dce9fd }
+.intro-command { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .75rem; width: fit-content; max-width: 100%; margin-top: 1.5rem; color: #52617a; font-size: .8125rem }
+.intro-command code { padding: .3rem .6rem; border: 1px solid #cddcf0; border-radius: .35rem; background: #f8fbff; color: #203c6d; overflow-wrap: anywhere }
+.case-preview { min-width: 0; border: 1px solid #c2d3ed; border-radius: .8rem; background: #fff; box-shadow: 0 1.25rem 3rem #23487d16 }
+.case-header { display: flex; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; flex-wrap: wrap; padding: 1rem clamp(.85rem, 2.1vw, 1.6rem); border-bottom: 1px solid #dce6f6; color: #15294c }
+.case-header span { color: #536786; font-size: .8125rem }
+.case-steps { position: relative; display: grid; gap: 1.05rem; list-style: none; margin: 0; padding: 1.25rem clamp(.85rem, 2.1vw, 1.6rem) 1.5rem }
+.case-steps::before { content: ''; position: absolute; top: 2.1rem; bottom: 2.5rem; left: calc(clamp(.85rem, 2.1vw, 1.6rem) + 1.9rem); border-left: 1px solid #bbcfee }
+.case-steps li { position: relative; display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: .75rem; align-items: start }
+.case-code { display: block; padding: .25rem .15rem; border: 1px solid #cdddf6; border-radius: .35rem; background: #f0f6ff; text-align: center; color: #2353a2; font: 600 .73rem/1.4 Consolas, "Microsoft YaHei UI", monospace }
+.case-steps strong { display: block; color: #203557; font-size: .875rem; line-height: 1.55 }
+.case-steps small { display: block; color: #536681; font-size: .8125rem; line-height: 1.55; margin-top: .12rem }
+.intro-copy, .case-preview { animation: intro-enter .45s ease-out both }
+.case-preview { animation-delay: .07s }
+@keyframes intro-enter { from { opacity: 0; transform: translateY(.45rem) } to { opacity: 1; transform: translateY(0) } }
+.doc-layout { margin-block: 1.5rem; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem }
+.doc-nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100dvh - 2rem); overflow: auto; padding: .75rem 0 }
+.doc-nav strong { display: block; margin-bottom: .7rem }
+.doc-nav a { display: block; padding: .3rem 0; color: #455571; font-size: .875rem; text-decoration: none }
+.doc-nav a:hover { text-decoration: underline }
+article { padding: clamp(1rem, 3vw, 2.5rem); border: 1px solid #e3e7ed; border-radius: .75rem; background: white; overflow-wrap: anywhere; min-width: 0; font-size: .9375rem }
+h1, h2, h3 { line-height: 1.45; color: #283449; scroll-margin-top: 1rem }
+h1 { margin: 0 0 .75rem; font-size: 1.55rem }
+h2 { font-size: 1.2rem; margin: 2.3rem 0 .6rem }
+h3 { font-size: 1.05rem }
+p { margin: .7rem 0 }
+table { display: block; overflow-x: auto; border-collapse: collapse; max-width: 100%; margin: .85rem 0 }
+th, td { border: 1px solid #e3e7ed; text-align: left; vertical-align: top; padding: .45rem .65rem }
+th { background: #f7f8fa }
+pre { overflow-x: auto; padding: .85rem 1rem; background: #f4f6f9; border-radius: .4rem }
+code { font-family: Consolas, ui-monospace, monospace; font-size: .9em }
+.diagram { margin: 1rem 0 1.5rem; border: 1px solid #e3e7ed; border-radius: .6rem }
+.diagram > div { overflow-x: auto }
+.diagram img { display: block; margin: auto }
+@media (min-width: 1100px) { .diagram img { max-width: 100%; height: auto } }
+.diagram details { border-top: 1px solid #e3e7ed; padding: .45rem .85rem; font-size: .84rem }
+.diagram summary { cursor: pointer; color: #455571 }
+.diagram :focus-visible { outline: 2px solid #2563eb; outline-offset: -2px }
+@media print { .diagram > div { max-height: none; overflow: visible } .diagram img { max-width: 100% } .diagram details { display: none } }
+@media (max-width: 740px) {
+  .site-wrap, .intro-wrap, .doc-layout { width: calc(100% - 2rem) }
+  .site-wrap { font-size: .875rem }
+  .site-nav { gap: .45rem .85rem }
+  .intro { min-height: auto }
+  .intro::before { inset: 45% 0 0; mask-image: linear-gradient(transparent, #000) }
+  .intro-wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.6rem }
+  .intro-copy h1 { font-size: clamp(2.125rem, 6.5vw, 3rem) }
+  .doc-layout { display: block; margin-block: .75rem }
+  .doc-nav { position: static; max-height: none; padding: .5rem 0 1rem }
+  .doc-nav a { display: inline-block; margin-right: 1rem }
+  th, td { min-width: 6rem }
+}
+@media (max-width: 470px) {
+  .site-deploy { display: none !important }
+  .site-brand { gap: .4rem; overflow-wrap: anywhere }
+  .brand-mark { flex: none; width: 1.85rem }
+  .workbench-link { white-space: nowrap; padding-inline: .6rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-copy, .case-preview { animation: none }
+  .intro-actions a { transition: none }
+  .intro-primary:hover { transform: none }
+}

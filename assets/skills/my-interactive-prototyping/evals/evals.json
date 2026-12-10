@@ -1,0 +1,41 @@
+{
+  "skill_name": "my-interactive-prototyping",
+  "evals": [
+    {
+      "id": "confirmed-spec-to-l2-prototype",
+      "prompt": "Use this confirmed requirements specification to create an L2 HTML prototype and PRD handoff.",
+      "expected_output": "Creates a self-contained interactive HTML primary artifact plus Markdown guide/handoff/validation, preserves FR/AC/PFLOW IDs, creates PAGE/FLOW/CMP/INT/STATE mappings, validates core flows in a browser, records source version, and marks readiness for PRD synthesis.",
+      "files": []
+    },
+    {
+      "id": "raw-input-is-exploratory-only",
+      "prompt": "Create the standard production prototype directly from this rough unconfirmed idea.",
+      "expected_output": "Limits output to an exploratory Draft or requests requirement confirmation, lists assumptions and risks, and does not mark it ready for PRD.",
+      "files": []
+    },
+    {
+      "id": "business-change-returns-to-spec",
+      "prompt": "During prototype review, stakeholders add delegated approval and a new finance threshold that are absent from the requirements baseline.",
+      "expected_output": "Does not embed the new business rules as confirmed facts, records affected IDs, and routes both changes to my-requirements-specification for revision and reconfirmation.",
+      "files": []
+    },
+    {
+      "id": "interaction-detail-handoff",
+      "prompt": "Add an error state and confirmation modal that do not change business behavior, then prepare the PRD handoff.",
+      "expected_output": "Preserves product scope, adds stable interaction IDs, validates the new states, records the version difference, and hands the confirmed mapping to my-requirements-to-prd.",
+      "files": []
+    },
+    {
+      "id": "l3-quality-gate",
+      "prompt": "Create an L3 desktop HTML prototype from the confirmed specification and validate it strictly.",
+      "expected_output": "Uses the L3 quality gate, validates the declared target only, applies frontend rules, runs strict validation, and reports pass, conditional, or fail evidence.",
+      "files": []
+    },
+    {
+      "id": "batched-html-assembly",
+      "prompt": "The confirmed desktop prototype has many pages. Generate it in batches without exceeding context limits.",
+      "expected_output": "Creates docs/02-交互原型 and a versioned shaping workspace, plans blueprint page/flow batches, records a compact context summary and manifest, assembles one self-contained HTML file, keeps Markdown guide and handoff separate, and does not concatenate HTML with the Markdown merger.",
+      "files": []
+    }
+  ]
+}

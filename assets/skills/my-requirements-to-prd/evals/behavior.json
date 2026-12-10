@@ -1,0 +1,14 @@
+{
+  "skill": "my-requirements-to-prd",
+  "cases": [
+    {
+      "id": "p2-scope",
+      "prompt": "有局部原型和未确认目标，要求可基线 PRD。",
+      "assertions": [
+        "补正式输入前仅 Draft",
+        "细化所需来源和状态",
+        "不把局部证据升级为 P3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "prd-to-dev-spec/demo/expected-dev-spec.md": {
+    "path": "goldens/prd-to-dev-spec/demo/expected-dev-spec.md",
+    "sha256": "0d39ed45373526ea9ee2c63088a23fd1bad178b9157372a9c2134146cd7e2231",
+    "status": "historical-fixture"
+  },
+  "prd-to-dev-spec/demo/expected-task-confirmation.md": {
+    "path": "goldens/prd-to-dev-spec/demo/expected-task-confirmation.md",
+    "sha256": "75d03188b1798e154097fb64a1e8b81ac6bc9ec92e92291e579adf650a3ed118",
+    "status": "historical-fixture"
+  },
+  "prd-to-dev-spec/demo/expected-test-cases.md": {
+    "path": "goldens/prd-to-dev-spec/demo/expected-test-cases.md",
+    "sha256": "66a6ac378fba98ac648e4b5a2fdf2b2f9f4a6dbd4fb51c4ec2e44ee7536ccb3b",
+    "status": "historical-fixture"
+  },
+  "prd-to-dev-spec/demo/input-prd.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-prd.md",
+    "sha256": "437a318421e032635fa0ad23ec5ce9e9e0334b77564c4c4def97db552904d041",
+    "status": "historical-fixture"
+  },
+  "prd-to-dev-spec/demo/input-prototype-handoff.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-prototype-handoff.md",
+    "sha256": "db09b247c55dd49d9c2591bfbb0b8cd820a1ac4b433d8d7c0696b2cbe2f32e29",
+    "status": "historical-fixture"
+  },
+  "prd-to-dev-spec/demo/input-requirements-specification.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-requirements-specification.md",
+    "sha256": "dac211e4988975c7cee72b7f85a67fc39128173f09c270590b92a9befbf3bc9c",
+    "status": "historical-fixture"
+  },
+  "requirements-specification/demo/expected-requirements-specification.md": {
+    "path": "goldens/requirements-specification/demo/expected-requirements-specification.md",
+    "sha256": "864b9bca8b83bf9b2ddc289ab86c8b0da2930aca14501a93feca8561e820b0b3",
+    "status": "historical-fixture"
+  },
+  "requirements-specification/demo/input-requirement.md": {
+    "path": "goldens/requirements-specification/demo/input-requirement.md",
+    "sha256": "c8f804dc4643af0ad1619b590142d471ec1db5b2167e5c0dc567db57075defbd",
+    "status": "historical-fixture"
+  },
+  "requirements-to-prd/demo/expected-prd.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-prd.md",
+    "sha256": "437a318421e032635fa0ad23ec5ce9e9e0334b77564c4c4def97db552904d041",
+    "status": "historical-fixture"
+  },
+  "requirements-to-prd/demo/input-prototype-handoff.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-prototype-handoff.md",
+    "sha256": "db09b247c55dd49d9c2591bfbb0b8cd820a1ac4b433d8d7c0696b2cbe2f32e29",
+    "status": "historical-fixture"
+  },
+  "requirements-to-prd/demo/input-requirements-specification.md": {
+    "path": "goldens/prd-to-dev-spec/demo/input-requirements-specification.md",
+    "sha256": "dac211e4988975c7cee72b7f85a67fc39128173f09c270590b92a9befbf3bc9c",
+    "status": "historical-fixture"
+  }
+}

@@ -1,0 +1,61 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install Python runtime and build dependencies
+        run: python -m pip install -e ".[team,objects,test]"
+      - name: Install locked frontend dependencies from npm
+        working-directory: web
+        # The developer lock may carry a regional registry host. Keep its
+        # versions and integrity hashes while selecting the upstream mirror.
+        run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --include=optional --no-audit --no-fund
+      - run: python -B tools/build_release.py
+      - name: Check wheel and standalone ZIPs outside the source checkout
+        run: python -B tools/smoke_release.py
+      - run: python -B -m pytest -q
+      - run: python -m ruff check src tests tools
+      - if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        working-directory: web
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python smoke.py
+      - name: Verify PostgreSQL and private object storage
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg="sdd-postgres-$GITHUB_RUN_ID"
+          s3="sdd-minio-$GITHUB_RUN_ID"
+          trap 'docker rm -f "$pg" "$s3" >/dev/null 2>&1 || true' EXIT
+          export POSTGRES_PASSWORD="$(openssl rand -hex 20)"
+          export MINIO_ROOT_USER=sddtest MINIO_ROOT_PASSWORD="$(openssl rand -hex 20)"
+          docker run --detach --name "$pg" --publish 127.0.0.1::5432 --env POSTGRES_PASSWORD postgres:16-alpine
+          docker run --detach --name "$s3" --publish 127.0.0.1::9000 --env MINIO_ROOT_USER --env MINIO_ROOT_PASSWORD minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e server /data
+          export SDD_S3_ENDPOINT_URL="http://$(docker port "$s3" 9000/tcp)"
+          for i in {1..40}; do
+            if docker exec "$pg" pg_isready -h 127.0.0.1 -U postgres && curl -fsS "$SDD_S3_ENDPOINT_URL/minio/health/live"; then break; fi
+            sleep 1
+          done
+          export SDD_TEST_DATABASE="postgresql://postgres:$POSTGRES_PASSWORD@$(docker port "$pg" 5432/tcp)/postgres"
+          export SDD_TEST_MINIO=1 AWS_ACCESS_KEY_ID="$MINIO_ROOT_USER" AWS_SECRET_ACCESS_KEY="$MINIO_ROOT_PASSWORD"
+          python -B -m pytest -q tests/test_collaboration.py tests/test_blobs.py

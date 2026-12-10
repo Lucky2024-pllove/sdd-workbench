@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sdd
+      POSTGRES_USER: sdd
+      POSTGRES_PASSWORD: ${SDD_DB_PASSWORD:?Set a random alphanumeric password}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdd -d sdd"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  team:
+    build: .
+    environment:
+      SDD_PROJECT: ${SDD_PROJECT:-team}
+      SDD_DATABASE: postgresql://sdd:${SDD_DB_PASSWORD}@db:5432/sdd
+      SDD_OWNER_TOKEN: ${SDD_OWNER_TOKEN:?Set a random token of 32 or more characters}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8765:8765"
+volumes:
+  dbdata:

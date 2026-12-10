@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/product-to-delivery-lifecycle/artifact-envelope.schema.json",
+  "title": "Product to Delivery Artifact Envelope",
+  "type": "object",
+  "required": ["artifact", "sources", "scope", "validation", "handoff"],
+  "properties": {
+    "artifact": {
+      "type": "object",
+      "required": ["id", "type", "version", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_-]*-v[0-9]+(?:\\.[0-9]+)*$"},
+        "type": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "status": {"enum": ["Draft", "In Review", "Confirmed", "Baselined", "Changed after baseline", "Retired"]}
+      },
+      "additionalProperties": true
+    },
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "scope": {"type": "object", "required": ["included_ids", "excluded_ids"]},
+    "traceability": {"type": "object"},
+    "diagrams": {"type": "array", "items": {"type": "object"}},
+    "validation": {
+      "type": "object",
+      "required": ["machine_status", "human_status"],
+      "properties": {
+        "machine_status": {"enum": ["pending", "passed", "failed", "unavailable"]},
+        "human_status": {"enum": ["pending", "passed", "changes_requested", "unavailable"]}
+      }
+    },
+    "open_questions": {"type": "array"},
+    "handoff": {"type": "object", "required": ["readiness", "next_action"]}
+  },
+  "additionalProperties": true
+}

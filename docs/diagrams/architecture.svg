@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 687.4939999999999 421.4" width="811" height="497" style="--bg:#ffffff;--fg:#283449;--line:#6783aa;--accent:#3269b8;--muted:#465873;--surface:#f7faff;--border:#a9bedc;background:var(--bg)">
+<style>
+  
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Web" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="229.70749999999998,56.900000000000006 229.70749999999998,73.9 295.43399999999997,73.9 295.43399999999997,90.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Remote" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="361.1605,56.900000000000006 361.1605,73.9 295.43399999999997,73.9 295.43399999999997,90.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Local" data-to="Core" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="415.4015,127.80000000000001 415.4015,144.8 355.41774999999996,144.8 355.41774999999996,161.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="Core" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.43399999999997,127.80000000000001 295.43399999999997,144.8 355.41774999999996,144.8 355.41774999999996,161.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Core" data-to="Personal" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="355.41774999999996,198.70000000000002 355.41774999999996,210.70000000000002 201.36424999999997,210.70000000000002 201.36424999999997,222.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Core" data-to="Team" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="355.41774999999996,198.70000000000002 355.41774999999996,210.70000000000002 527.9962499999999,210.70000000000002 527.9962499999999,222.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Personal" data-to="Files" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="201.36424999999997,259.6 201.36424999999997,279.1 107.66499999999999,279.1 107.66499999999999,298.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Personal" data-to="SQLite" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="201.36424999999997,259.6 201.36424999999997,279.1 295.0635,279.1 295.0635,298.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Team" data-to="DB" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="527.9962499999999,259.6 527.9962499999999,279.1 452.82199999999995,279.1 452.82199999999995,298.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Team" data-to="Packages" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="527.9962499999999,259.6 527.9962499999999,279.1 603.1705,279.1 603.1705,298.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Files" data-to="Agent" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="107.66499999999999,335.5 107.66499999999999,350 355.41775,350 355.41775,364.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Packages" data-to="Agent" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="603.1705,335.5 603.1705,350 355.41775,350 355.41775,364.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Web" data-label="Vue 工作台" data-shape="rectangle">
+  <rect x="173.535" y="20" width="112.345" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.70749999999998" y="38.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Vue 工作台</text>
+</g>
+<g class="node" data-id="API" data-label="FastAPI" data-shape="rectangle">
+  <rect x="250.74699999999999" y="90.9" width="89.374" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="295.43399999999997" y="109.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI</text>
+</g>
+<g class="node" data-id="Remote" data-label="团队 CLI" data-shape="rectangle">
+  <rect x="313.88" y="20" width="94.561" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="361.1605" y="38.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">团队 CLI</text>
+</g>
+<g class="node" data-id="Local" data-label="本地 CLI" data-shape="rectangle">
+  <rect x="368.121" y="90.9" width="94.561" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="415.4015" y="109.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">本地 CLI</text>
+</g>
+<g class="node" data-id="Core" data-label="Python 业务核心" data-shape="rectangle">
+  <rect x="282.94325" y="161.8" width="144.94899999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="355.41774999999996" y="180.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Python 业务核心</text>
+</g>
+<g class="node" data-id="Personal" data-label="本地模式" data-shape="rectangle">
+  <rect x="150.74925" y="222.70000000000002" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="201.36424999999997" y="241.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">本地模式</text>
+</g>
+<g class="node" data-id="Team" data-label="团队模式" data-shape="rectangle">
+  <rect x="477.38124999999997" y="222.70000000000002" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="527.9962499999999" y="241.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">团队模式</text>
+</g>
+<g class="node" data-id="Files" data-label="项目文件与 Skill 安装" data-shape="rectangle">
+  <rect x="20" y="298.6" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.66499999999999" y="317.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">项目文件与 Skill 安装</text>
+</g>
+<g class="node" data-id="SQLite" data-label="SQLite 项目记录" data-shape="rectangle">
+  <rect x="223.32999999999998" y="298.6" width="143.46699999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="295.0635" y="317.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SQLite 项目记录</text>
+</g>
+<g class="node" data-id="DB" data-label="项目数据库" data-shape="rectangle">
+  <rect x="394.79699999999997" y="298.6" width="116.05" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="452.82199999999995" y="317.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">项目数据库</text>
+</g>
+<g class="node" data-id="Packages" data-label="成员下载 Skill" data-shape="rectangle">
+  <rect x="538.847" y="298.6" width="128.647" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="603.1705" y="317.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">成员下载 Skill</text>
+</g>
+<g class="node" data-id="Agent" data-label="成员电脑上的 Agent" data-shape="rectangle">
+  <rect x="271.82825" y="364.5" width="167.17899999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="355.41775" y="382.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">成员电脑上的 Agent</text>
+</g>
+</svg>
